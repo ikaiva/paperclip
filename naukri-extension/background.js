@@ -42,3 +42,30 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     return true; // Keep channel open for async fetch response
   }
 });
+
+// ==========================================
+// DEV-ONLY AUTO-RELOAD (no-op in production; safe if server absent)
+// Requires `npm run dev` (dev-server.cjs on http://127.0.0.1:35729).
+// ==========================================
+(function setupDevAutoReload() {
+  const DEV_RELOAD_URL = 'http://127.0.0.1:35729/reload-token';
+  let lastToken = null;
+
+  async function checkReload() {
+    try {
+      const res = await fetch(DEV_RELOAD_URL, { cache: 'no-store' });
+      if (!res.ok) return;
+      const token = (await res.text()).trim();
+      if (lastToken !== null && token !== lastToken) { chrome.runtime.reload(); return; }
+      lastToken = token;
+    } catch { /* dev server not running; ignore */ }
+  }
+
+  try {
+    if (chrome.alarms && chrome.alarms.create) {
+      chrome.alarms.create('paperclip-dev-reload', { periodInMinutes: 1 / 60 });
+      chrome.alarms.onAlarm.addListener((alarm) => { if (alarm.name === 'paperclip-dev-reload') checkReload(); });
+    }
+    checkReload();
+  } catch { /* ignore */ }
+})();

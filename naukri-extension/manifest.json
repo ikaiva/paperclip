@@ -1,12 +1,13 @@
-{
+﻿{
   "manifest_version": 3,
   "name": "paperclip",
   "version": "1.0.0",
-  "description": "Paperclip · evaluates Naukri & LinkedIn candidate profiles against Job Descriptions using .NET 10 & Gemini AI",
+  "description": "Paperclip Â· evaluates Naukri & LinkedIn candidate profiles against Job Descriptions using .NET 10 & Gemini AI",
   "permissions": [
     "activeTab",
     "scripting",
-    "storage"
+    "storage",
+    "alarms"
   ],
   "host_permissions": [
     "https://*.naukri.com/*",
