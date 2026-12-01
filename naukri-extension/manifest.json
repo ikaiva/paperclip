@@ -58,7 +58,7 @@
   ],
   "web_accessible_resources": [
     {
-      "resources": ["icons/*", "fonts/*", "typography.css", "colors.css", "logomark.svg", "logomark-dark.svg", "wordmark.svg", "wordmark-dark.svg"],
+      "resources": ["icons/*", "fonts/*", "typography.css", "colors.css", "logomark.svg", "logomark-dark.svg", "logomark-current.svg", "wordmark.svg", "wordmark-dark.svg", "wordmark-current.svg"],
       "matches": [
         "https://*.naukri.com/*",
         "https://*.linkedin.com/*",
