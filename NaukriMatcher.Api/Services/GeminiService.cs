@@ -276,7 +276,7 @@ public class GeminiService : IGeminiService
         throw new InvalidOperationException("Gemini returned a response without valid evaluations.");
     }
 
-    private static string CleanJsonString(string text)
+    internal static string CleanJsonString(string text)
     {
         text = text.Trim();
         if (text.StartsWith("```json", StringComparison.OrdinalIgnoreCase))
@@ -296,9 +296,15 @@ public class GeminiService : IGeminiService
         return text.Trim();
     }
 
-    private static List<EvaluationResult> AlignWithCandidates(List<EvaluationResult> evaluatedList, List<CandidateCardDto> originalCandidates)
+    internal static List<EvaluationResult> AlignWithCandidates(List<EvaluationResult> evaluatedList, List<CandidateCardDto> originalCandidates)
     {
-        var resultMap = evaluatedList.ToDictionary(r => r.CandidateId, r => r);
+        // No-throw, case-insensitive, de-duplicated; skip null/empty ids. (Was ToDictionary -> threw on dupes.)
+        var resultMap = new Dictionary<string, EvaluationResult>(StringComparer.OrdinalIgnoreCase);
+        foreach (var r in evaluatedList)
+        {
+            if (r is null || string.IsNullOrWhiteSpace(r.CandidateId)) continue;
+            resultMap.TryAdd(r.CandidateId, r);
+        }
         var finalResults = new List<EvaluationResult>();
 
         foreach (var c in originalCandidates)
@@ -608,44 +614,44 @@ public class GeminiService : IGeminiService
         throw new InvalidOperationException("Gemini returned a profile analysis response that could not be parsed.");
     }
 
-    private ProfileAnalysisResult ParseProfileAnalysisFallback(string cleanedJson, DetailedCandidateProfileDto profile, JobDescriptionDto jobDescription)
+    internal static ProfileAnalysisResult ParseProfileAnalysisFallback(string cleanedJson, DetailedCandidateProfileDto profile, JobDescriptionDto jobDescription)
     {
         using var doc = JsonDocument.Parse(cleanedJson);
         var root = doc.RootElement;
 
-        string candidateId = root.TryGetProperty("candidateId", out var idProp) ? (idProp.GetString() ?? profile.CandidateId) : profile.CandidateId;
-        string candidateName = root.TryGetProperty("candidateName", out var nameProp) ? (nameProp.GetString() ?? profile.FullName) : profile.FullName;
-        int score = root.TryGetProperty("overallSuitabilityScore", out var sProp) ? (sProp.GetInt32()) : 65;
-        string rec = root.TryGetProperty("recommendation", out var recProp) ? (recProp.GetString() ?? "BORDERLINE / INTERVIEW WITH CAUTION") : "BORDERLINE / INTERVIEW WITH CAUTION";
+        string candidateId = root.TryGetProperty("candidateId", out var idProp) ? (GetStr(idProp) ?? profile.CandidateId) : profile.CandidateId;
+        string candidateName = root.TryGetProperty("candidateName", out var nameProp) ? (GetStr(nameProp) ?? profile.FullName) : profile.FullName;
+        int score = 65; if (root.TryGetProperty("overallSuitabilityScore", out var sProp)) { if (sProp.ValueKind == JsonValueKind.Number && sProp.TryGetInt32(out var sv)) score = sv; else if (sProp.ValueKind == JsonValueKind.String && int.TryParse(sProp.GetString(), out var sp)) score = sp; }
+        string rec = root.TryGetProperty("recommendation", out var recProp) ? (GetStr(recProp) ?? "BORDERLINE / INTERVIEW WITH CAUTION") : "BORDERLINE / INTERVIEW WITH CAUTION";
 
         // Extract critical factor fields
-        string? noticeCat = root.TryGetProperty("noticePeriodCategory", out var ncProp) ? ncProp.GetString() : null;
-        string? relieved  = root.TryGetProperty("relievedDate", out var rdProp) ? rdProp.GetString() : null;
+        string? noticeCat = root.TryGetProperty("noticePeriodCategory", out var ncProp) ? GetStr(ncProp) : null;
+        string? relieved  = root.TryGetProperty("relievedDate", out var rdProp) ? GetStr(rdProp) : null;
         int? switches     = null;
         if (root.TryGetProperty("totalSwitches", out var swProp) && swProp.ValueKind == JsonValueKind.Number)
         {
-            switches = swProp.GetInt32();
+            if (swProp.TryGetInt32(out var sw)) switches = sw;
         }
-        string? handsOn   = root.TryGetProperty("currentCompanyHandsOn", out var hoProp) ? hoProp.GetString() : null;
+        string? handsOn   = root.TryGetProperty("currentCompanyHandsOn", out var hoProp) ? GetStr(hoProp) : null;
 
         // Company relevance fields
         int? compRelPct = null;
         if (root.TryGetProperty("companyRelevancePercentage", out var crp) && crp.ValueKind == JsonValueKind.Number)
         {
-            compRelPct = crp.GetInt32();
+            if (crp.TryGetInt32(out var cp)) compRelPct = cp;
         }
-        string? compRelReason = root.TryGetProperty("companyRelevanceReason", out var crr) ? crr.GetString() : null;
-        string? targetDomain  = root.TryGetProperty("targetCompanyDomain", out var tcd) ? tcd.GetString() : null;
+        string? compRelReason = root.TryGetProperty("companyRelevanceReason", out var crr) ? GetStr(crr) : null;
+        string? targetDomain  = root.TryGetProperty("targetCompanyDomain", out var tcd) ? GetStr(tcd) : null;
 
         var techAudits = new List<TechUsageAudit>();
         if (root.TryGetProperty("techAudits", out var techArray) && techArray.ValueKind == JsonValueKind.Array)
         {
             foreach (var t in techArray.EnumerateArray())
             {
-                string tech = t.TryGetProperty("technology", out var tp) ? (tp.GetString() ?? "") : "";
-                bool used = t.TryGetProperty("actuallyUsedInCareer", out var up) && up.GetBoolean();
-                string ev = t.TryGetProperty("careerEvidence", out var ep) ? (ep.GetString() ?? "") : "";
-                string depth = t.TryGetProperty("depthLevel", out var dp) ? (dp.GetString() ?? "Assessed") : "Assessed";
+                string tech = t.TryGetProperty("technology", out var tp) ? (GetStr(tp) ?? "") : "";
+                bool used = t.TryGetProperty("actuallyUsedInCareer", out var up) && (up.ValueKind == JsonValueKind.True || up.ValueKind == JsonValueKind.String && bool.TryParse(up.GetString(), out _));
+                string ev = t.TryGetProperty("careerEvidence", out var ep) ? (GetStr(ep) ?? "") : "";
+                string depth = t.TryGetProperty("depthLevel", out var dp) ? (GetStr(dp) ?? "Assessed") : "Assessed";
                 if (!string.IsNullOrWhiteSpace(tech))
                 {
                     techAudits.Add(new TechUsageAudit(tech, used, ev, depth));
@@ -653,7 +659,7 @@ public class GeminiService : IGeminiService
             }
         }
 
-        string summary = root.TryGetProperty("executiveSummary", out var sumProp) ? (sumProp.GetString() ?? "Candidate profile analyzed against target role.") : "Candidate profile analyzed against target role.";
+        string summary = root.TryGetProperty("executiveSummary", out var sumProp) ? (GetStr(sumProp) ?? "Candidate profile analyzed against target role.") : "Candidate profile analyzed against target role.";
         summary = FormatExecutiveSummaryHtml(
             summary,
             techAudits,
@@ -672,7 +678,7 @@ public class GeminiService : IGeminiService
         {
             foreach (var s in strArray.EnumerateArray())
             {
-                if (s.GetString() is string sVal && !string.IsNullOrWhiteSpace(sVal)) strengths.Add(sVal);
+                if (s.ValueKind == JsonValueKind.String && s.GetString() is string sVal && !string.IsNullOrWhiteSpace(sVal)) strengths.Add(sVal);
             }
         }
 
@@ -681,7 +687,7 @@ public class GeminiService : IGeminiService
         {
             foreach (var r in rfArray.EnumerateArray())
             {
-                if (r.GetString() is string rVal && !string.IsNullOrWhiteSpace(rVal)) redFlags.Add(rVal);
+                if (r.ValueKind == JsonValueKind.String && r.GetString() is string rVal && !string.IsNullOrWhiteSpace(rVal)) redFlags.Add(rVal);
             }
         }
 
@@ -693,15 +699,15 @@ public class GeminiService : IGeminiService
             {
                 if (q.ValueKind == JsonValueKind.Object)
                 {
-                    string qText = q.TryGetProperty("question", out var qt) ? (qt.GetString() ?? "") : "";
-                    string diff = q.TryGetProperty("difficulty", out var qd) ? (qd.GetString() ?? "") : (qIndex < 2 ? "Simple" : "Advanced");
-                    string ans = q.TryGetProperty("expectedAnswer", out var qa) ? (qa.GetString() ?? "") : "Candidate should explain practical hands-on experience and implementation.";
+                    string qText = q.TryGetProperty("question", out var qt) ? (GetStr(qt) ?? "") : "";
+                    string diff = q.TryGetProperty("difficulty", out var qd) ? (GetStr(qd) ?? "") : (qIndex < 2 ? "Simple" : "Advanced");
+                    string ans = q.TryGetProperty("expectedAnswer", out var qa) ? (GetStr(qa) ?? "") : "Candidate should explain practical hands-on experience and implementation.";
                     var keywords = new List<string>();
                     if (q.TryGetProperty("expectedKeywords", out var qk) && qk.ValueKind == JsonValueKind.Array)
                     {
                         foreach (var kw in qk.EnumerateArray())
                         {
-                            if (kw.GetString() is string kwStr && !string.IsNullOrWhiteSpace(kwStr)) keywords.Add(kwStr);
+                            if (kw.ValueKind == JsonValueKind.String && kw.GetString() is string kwStr && !string.IsNullOrWhiteSpace(kwStr)) keywords.Add(kwStr);
                         }
                     }
                     if (!string.IsNullOrWhiteSpace(qText))
@@ -1003,10 +1009,12 @@ public class GeminiService : IGeminiService
         return string.Join(" AND ", andClauses);
     }
 
-    // HTML-encode untrusted text before inserting into emitted markup (no HTML/XSS injection).
-    private static string Esc(string? s) => System.Net.WebUtility.HtmlEncode(s ?? string.Empty);
+    internal static string? GetStr(System.Text.Json.JsonElement e) => e.ValueKind == System.Text.Json.JsonValueKind.String ? e.GetString() : null;
 
-    private static string FormatExecutiveSummaryHtml(
+    // HTML-encode untrusted text before inserting into emitted markup (no HTML/XSS injection).
+    internal static string Esc(string? s) => System.Net.WebUtility.HtmlEncode(s ?? string.Empty);
+
+    internal static string FormatExecutiveSummaryHtml(
         string rawSummary,
         IReadOnlyList<TechUsageAudit>? techAudits = null,
         string? noticePeriodCategory = null,
@@ -1199,6 +1207,9 @@ public class GeminiService : IGeminiService
         if (!string.IsNullOrWhiteSpace(rawSummary))
         {
             var trimmed = rawSummary.Trim();
+
+            // Strip any raw HTML tags from model output; we re-apply only <strong> + pc-skill ourselves.
+            trimmed = Regex.Replace(trimmed, @"<[^>]+>", " ");
 
             if (trimmed.Contains("Mandatory Skills Evaluation:", StringComparison.OrdinalIgnoreCase) ||
                 trimmed.Contains("Skills Breakdown:", StringComparison.OrdinalIgnoreCase))
