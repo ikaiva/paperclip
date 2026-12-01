@@ -1,0 +1,96 @@
+/* =============================================================================
+   PAPERCLIP — COLOR SYSTEM v1.0
+   Centralized design tokens. No arbitrary hex in components; reference tokens.
+   Typography tokens live in typography.css. Wordmark uses approved artwork.
+   ============================================================================= */
+
+:root {
+  /* ---- 1. PRIMARY BRAND COLOURS ----------------------------------------- */
+  --c-ink: #202A29;            /* Ink Green — primary identity, nav, primary buttons, prominent */
+  --c-paper: #F3F1E9;          /* Warm Paper — main app background, document surfaces */
+  --c-silver: #D8DAD3;         /* Soft Silver — borders, dividers, structural */
+  --c-graphite: #343B3A;       /* Graphite — primary text, headings, dark secondary surfaces */
+  --c-sage: #666F69;           /* Sage — secondary text, supporting. Adjusted darker from brand #737D76 for WCAG-AA 4.5:1 (was 3.77:1 on #F3F1E9 / 4.26:1 on #FFFFFF); hue preserved. */
+  --c-eucalyptus-muted: #A9B7AA; /* Muted Eucalyptus — subtle highlights, selected, accents */
+
+  /* ---- 2. NEUTRAL & SURFACE COLOURS ------------------------------------- */
+  --c-white: #FFFFFF;          /* Pure White — cards, modals, dropdowns, elevated */
+  --c-grey-soft: #ECEDE8;      /* Soft Grey — table headers, hover, secondary surfaces */
+  --c-eucalyptus-pale: #E9EEE8;/* Pale Eucalyptus — selected bg, active */
+  --c-grey-muted: #AEB5AC;     /* Muted Grey — disabled, inactive, progress tracks */
+
+  /* ---- 3. SUCCESS COLOURS ---------------------------------------------- */
+  --c-success: #356B50;        /* Botanical Green — supported evidence, success, positive */
+  --c-success-bg: #E8F1EA;     /* Pale Green — success badges, confirmation bg */
+
+  /* ---- 4. WARNING COLOURS ---------------------------------------------- */
+  --c-warn: #94601E;           /* Muted Amber — partial evidence, incomplete, attention */
+  --c-warn-bg: #F7F0E2;        /* Pale Amber — warning bg, review notices */
+
+  /* ---- 5. ERROR & CONFLICT COLOURS ------------------------------------- */
+  --c-error: #A64A45;          /* Muted Brick — conflict, error, destructive */
+  --c-error-bg: #F7ECEA;       /* Pale Brick — error bg, conflict, failure */
+
+  /* ---- 6. INFORMATION COLOURS ------------------------------------------ */
+  --c-info: #42677A;           /* Desaturated Blue — info, guidance, info links */
+  --c-info-bg: #EAF1F4;        /* Pale Blue — info panels, guidance bg */
+
+  /* ---- 7. NEUTRAL EVIDENCE COLOURS ------------------------------------- */
+  --c-slate-neutral: #58635D;  /* Neutral Slate — unverified, insufficient, unassessed */
+  --c-sage-grey: #666F69;      /* Sage Grey — no supporting evidence, unavailable, neutral. Adjusted darker from #737D76 for WCAG-AA (4.59:1 on #F3F1E9 / 5.19:1 on #FFFFFF). */
+  /* note: Sage (#737D76) and Sage Grey (#737D76) share a value; both names kept. */
+
+  /* ---- 8. INTERACTIVE STATE COLOURS ------------------------------------ */
+  --c-focus: #42677A;          /* Primary Focus — keyboard focus rings */
+  --c-hover: #ECEDE8;          /* Hover Surface — hover backgrounds */
+  --c-selected: #E9EEE8;       /* Selected Surface — selected rows/filters/controls */
+  --c-disabled-bg: #ECEDE8;    /* Disabled Surface — disabled controls */
+  --c-disabled-content: #AEB5AC;/* Disabled Content — disabled text/icons/controls */
+  --c-loading: #202A29;        /* Loading Indicator — processing/loading */
+
+  /* ---- 9. CANDIDATE ASSESSMENT & HIRING DECISION COLOURS --------------- */
+  --c-evidence-supported: #356B50;   /* Evidence Supported */
+  --c-evidence-partial: #94601E;     /* Partially Supported */
+  --c-evidence-unverified: #58635D;  /* Unverified */
+  --c-evidence-conflict: #A64A45;    /* Conflicting Evidence */
+  --c-evidence-notfound: #737D76;    /* Not Found */
+  --c-shortlist: #202A29;            /* Shortlist */
+  --c-accept: #356B50;               /* Accept */
+  --c-reject: #A64A45;               /* Reject */
+  --c-request-review: #94601E;       /* Request Review */
+  --c-save-later: #737D76;           /* Save for Later */
+
+  /* ---- 10. SCORE & DATA VISUALISATION COLOURS -------------------------- */
+  --c-score: #202A29;          /* Primary Score */
+  --c-score-track: #D8DAD3;    /* Score Track */
+  --c-viz-positive: #356B50;   /* Positive Evidence */
+  --c-viz-partial: #94601E;    /* Partial Evidence */
+  --c-viz-conflict: #A64A45;   /* Conflicting Evidence */
+  --c-viz-unassessed: #737D76; /* Unassessed Data */
+  --c-viz-secondary: #737D76;  /* Secondary Data */
+
+  /* ---- Semantic aliases ------------------------------------------------- */
+  --bg: var(--c-paper);
+  --bg-app: var(--c-paper);
+  --surface: var(--c-white);
+  --surface-elevated: var(--c-white);
+  --surface-hover: var(--c-grey-soft);
+  --surface-selected: var(--c-eucalyptus-pale);
+  --surface-disabled: var(--c-disabled-bg);
+  --text: var(--c-graphite);
+  --text-heading: var(--c-graphite);
+  --text-muted: var(--c-sage);
+  --text-secondary: var(--c-sage);
+  --text-disabled: var(--c-disabled-content);
+  --text-on-primary: var(--c-paper);     /* readable on Ink Green */
+  --border: var(--c-silver);
+  --border-strong: var(--c-grey-muted);
+  --primary: var(--c-ink);
+  --primary-hover: var(--c-graphite);
+  --focus-ring: var(--c-focus);
+  --link: var(--c-info);
+  --success: var(--c-success);
+  --warn: var(--c-warn);
+  --error: var(--c-error);
+  --info: var(--c-info);
+}

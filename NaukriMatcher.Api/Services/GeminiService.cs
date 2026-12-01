@@ -356,8 +356,8 @@ public class GeminiService : IGeminiService
                - DO NOT list out each individual skill breakdown in executiveSummary (the detailed skill breakdown is displayed right below in the Technology & Skill Verification section).
                - SKILL HIGHLIGHTING REQUIREMENT:
                  Whenever you mention a specific skill or technology name in the executiveSummary:
-                 * If the candidate is STRONG / verified in that skill, format it as: <span style="color: #166534; font-weight: 600; background: #dcfce7; padding: 1px 5px; border-radius: 3px;">SkillName</span>
-                 * If the candidate is NOT STRONG / weak / missing in that skill, format it as: <span style="color: #991b1b; font-weight: 600; background: #fee2e2; padding: 1px 5px; border-radius: 3px;">SkillName</span>
+                 * If the candidate is STRONG / verified in that skill, format it as: <span class="pc-skill pc-skill-ok">SkillName</span>
+                 * If the candidate is NOT STRONG / weak / missing in that skill, format it as: <span class="pc-skill pc-skill-no">SkillName</span>
 
             2. CRUCIAL FACTOR — Notice Period & Relieved Date Analysis:
                - Scrutinize the full profile text and employment history for any mention of: relieved date, last working day (LWD), exit date, notice period, serving notice, or immediate joiner.
@@ -440,7 +440,7 @@ public class GeminiService : IGeminiService
               "relievedDate": "Relieved on 15-Oct-2023",
               "totalSwitches": 2,
               "currentCompanyHandsOn": "Active daily production in C#, .NET 8, PostgreSQL, Docker",
-              "executiveSummary": "Candidate brings 6+ years of backend development experience with strong verified hands-on depth in <span style=\"color: #166534; font-weight: 600; background: #dcfce7; padding: 1px 5px; border-radius: 3px;\">C#</span> and <span style=\"color: #166534; font-weight: 600; background: #dcfce7; padding: 1px 5px; border-radius: 3px;\">.NET Core</span> microservices.",
+              "executiveSummary": "Candidate brings 6+ years of backend development experience with strong verified hands-on depth in <span class=\"pc-skill pc-skill-ok\">C#</span> and <span class=\"pc-skill pc-skill-ok\">.NET Core</span> microservices.",
               "techAudits": [
                 {
                   "technology": "C#",
@@ -743,12 +743,14 @@ public class GeminiService : IGeminiService
         );
     }
 
-    public async Task<ProfileAnalysisResult> AnalyzeLinkedInProfileAsync(
+    public Task<ProfileAnalysisResult> AnalyzeLinkedInProfileAsync(
         JobDescriptionDto jobDescription,
         DetailedCandidateProfileDto profile,
         CancellationToken cancellationToken = default)
     {
-        throw new NotImplementedException("LinkedIn Recruiter backend pipeline is pending deployment. Implement prompt logic in AnalyzeLinkedInProfileAsync in GeminiService.cs.");
+        // LinkedIn Recruiter profiles are scraped (extension) into the same DetailedCandidateProfileDto
+        // shape; run the same rigorous, evidence-based deep audit. No fake/placeholder verdicts.
+        return AnalyzeDetailedProfileAsync(jobDescription, profile, cancellationToken);
     }
 
     public async Task<string> GenerateSearchStringsAsync(
@@ -1001,6 +1003,9 @@ public class GeminiService : IGeminiService
         return string.Join(" AND ", andClauses);
     }
 
+    // HTML-encode untrusted text before inserting into emitted markup (no HTML/XSS injection).
+    private static string Esc(string? s) => System.Net.WebUtility.HtmlEncode(s ?? string.Empty);
+
     private static string FormatExecutiveSummaryHtml(
         string rawSummary,
         IReadOnlyList<TechUsageAudit>? techAudits = null,
@@ -1027,46 +1032,46 @@ public class GeminiService : IGeminiService
 
             if (isImmediate)
             {
-                cardBg = "#f0fdf4"; cardBorder = "#86efac";
-                pillBg = "#16a34a"; pillColor = "#ffffff";
+                cardBg = "var(--c-success-bg)"; cardBorder = "var(--c-success)";
+                pillBg = "var(--c-success)"; pillColor = "var(--c-white)";
                 pillText = "Immediate Joiner (<=15d)";
                 recruiterImpact = "High availability — candidate can join within 15 days. Strong preference for urgent requirements.";
             }
             else if (isShort)
             {
-                cardBg = "#fffbeb"; cardBorder = "#fcd34d";
-                pillBg = "#d97706"; pillColor = "#ffffff";
+                cardBg = "var(--c-warn-bg)"; cardBorder = "var(--c-warn)";
+                pillBg = "var(--c-warn)"; pillColor = "var(--c-white)";
                 pillText = "Short Notice (16-30d)";
                 recruiterImpact = "Good availability — candidate can join within 30 days. Suitable for standard hiring timelines.";
             }
             else if (isLong)
             {
-                cardBg = "#fff1f2"; cardBorder = "#fca5a5";
-                pillBg = "#dc2626"; pillColor = "#ffffff";
+                cardBg = "var(--c-error-bg)"; cardBorder = "var(--c-error)";
+                pillBg = "var(--c-error)"; pillColor = "var(--c-white)";
                 pillText = "Long Notice (60-90d+)";
                 recruiterImpact = "Delay risk — long notice period may not align with timeline. Confirm buyout or negotiation options.";
             }
             else
             {
-                cardBg = "#f8fafc"; cardBorder = "#cbd5e1";
-                pillBg = "#64748b"; pillColor = "#ffffff";
+                cardBg = "var(--c-paper)"; cardBorder = "var(--c-silver)";
+                pillBg = "var(--c-sage)"; pillColor = "var(--c-white)";
                 pillText = "Notice Not Specified";
                 recruiterImpact = "Notice period not found in profile. Confirm availability directly during screening call.";
             }
 
             string lwdRow = !string.IsNullOrWhiteSpace(relievedDate)
-                ? $"<div style=\"margin-top: 4px; font-size: 12px; color: #374151;\"><strong>Relieved Date / LWD:</strong> {relievedDate}</div>"
+                ? $"<div style=\"margin-top: 4px; color: var(--c-graphite);\"><strong>Relieved Date / LWD:</strong> {Esc(relievedDate)}</div>"
                 : string.Empty;
 
             sb.Append($"""
                 <div style="background: {cardBg}; border: 1px solid {cardBorder}; border-radius: 8px; padding: 10px 12px; margin-bottom: 8px;">
                   <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-                    <span style="font-size: 11px; font-weight: 700; color: #475569; letter-spacing: 0.04em; text-transform: uppercase;">NOTICE &amp; RELIEVED STATUS</span>
-                    <span style="background: {pillBg}; color: {pillColor}; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 12px;">{pillText}</span>
+                    <span style="font-weight: 700; color: var(--c-sage); text-transform: uppercase;">NOTICE &amp; RELIEVED STATUS</span>
+                    <span style="background: {pillBg}; color: {pillColor}; font-weight: 700; padding: 2px 8px; border-radius: 12px;">{Esc(pillText)}</span>
                   </div>
-                  <div style="font-size: 12px; color: #374151;"><strong>Category:</strong> {cat}</div>
+                  <div style="color: var(--c-graphite);"><strong>Category:</strong> {Esc(cat)}</div>
                   {lwdRow}
-                  <div style="margin-top: 4px; font-size: 12px; color: #4b5563; font-style: italic;">{recruiterImpact}</div>
+                  <div style="margin-top: 4px; color: var(--c-sage); ">{Esc(recruiterImpact)}</div>
                 </div>
                 """);
         }
@@ -1081,31 +1086,31 @@ public class GeminiService : IGeminiService
             string badgeBg, badgeColor, badgeBorder, badgeText;
             if (pct >= 75)
             {
-                badgeBg = "#ecfdf5"; badgeColor = "#065f46"; badgeBorder = "#a7f3d0";
+                badgeBg = "var(--c-success-bg)"; badgeColor = "var(--c-success)"; badgeBorder = "var(--c-success)";
                 badgeText = $"{pct}% · High Domain Peer";
             }
             else if (pct >= 50)
             {
-                badgeBg = "#eff6ff"; badgeColor = "#1e40af"; badgeBorder = "#bfdbfe";
+                badgeBg = "var(--c-info-bg)"; badgeColor = "var(--c-info)"; badgeBorder = "var(--c-info)";
                 badgeText = $"{pct}% · Moderate Domain Relevance";
             }
             else
             {
-                badgeBg = "#f8fafc"; badgeColor = "#475569"; badgeBorder = "#cbd5e1";
+                badgeBg = "var(--c-paper)"; badgeColor = "var(--c-sage)"; badgeBorder = "var(--c-silver)";
                 badgeText = $"{pct}% · Different Domain";
             }
 
             sb.Append($"""
-                <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 11px 13px; margin-bottom: 8px;">
+                <div style="background: var(--c-white); border: 1px solid var(--c-silver); border-radius: 8px; padding: 11px 13px; margin-bottom: 8px;">
                   <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-                    <span style="font-size: 11px; font-weight: 700; color: #475569; letter-spacing: 0.04em; text-transform: uppercase;">COMPANY &amp; INDUSTRY DOMAIN RELEVANCE</span>
-                    <span style="background: {badgeBg}; color: {badgeColor}; border: 1px solid {badgeBorder}; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 5px;">{badgeText}</span>
+                    <span style="font-weight: 700; color: var(--c-sage); text-transform: uppercase;">COMPANY &amp; INDUSTRY DOMAIN RELEVANCE</span>
+                    <span style="background: {badgeBg}; color: {badgeColor}; border: 1px solid {badgeBorder}; font-weight: 700; padding: 2px 8px; border-radius: 5px;">{badgeText}</span>
                   </div>
-                  <div style="font-size: 12.5px; color: #1e293b; margin-bottom: 4px;">
-                    <strong>Target Company:</strong> {targetCompany} <span style="font-size: 11.5px; color: #64748b;">({domain})</span>
+                  <div style="color: var(--c-graphite); margin-bottom: 4px;">
+                    <strong>Target Company:</strong> {Esc(targetCompany)} <span style="color: var(--c-sage);">({Esc(domain)})</span>
                   </div>
-                  <div style="font-size: 12px; color: #334155; line-height: 1.45;">
-                    {reason}
+                  <div style="color: var(--c-graphite); ">
+                    {Esc(reason)}
                   </div>
                 </div>
                 """);
@@ -1115,9 +1120,9 @@ public class GeminiService : IGeminiService
         if (!string.IsNullOrWhiteSpace(currentCompanyHandsOn))
         {
             sb.Append($"""
-                <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 10px 12px; margin-bottom: 8px;">
-                  <div style="font-size: 11px; font-weight: 700; color: #475569; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 6px;">CURRENT ROLE HANDS-ON TECH</div>
-                  <div style="font-size: 12px; color: #1e40af;"><strong style="color: #1d4ed8;">Active Stack:</strong> {currentCompanyHandsOn}</div>
+                <div style="background: var(--c-info-bg); border: 1px solid var(--c-info); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px;">
+                  <div style="font-weight: 700; color: var(--c-sage); text-transform: uppercase; margin-bottom: 6px;">CURRENT ROLE HANDS-ON TECH</div>
+                  <div style="color: var(--c-info);"><strong style="color: var(--c-info);">Active Stack:</strong> {Esc(currentCompanyHandsOn)}</div>
                 </div>
                 """);
         }
@@ -1129,27 +1134,27 @@ public class GeminiService : IGeminiService
 
             if (totalSwitches.Value <= 2)
             {
-                stabilityPillBg = "#14532d"; stabilityPillColor = "#ffffff";
+                stabilityPillBg = "var(--c-success)"; stabilityPillColor = "var(--c-white)";
                 stabilityLabel = "Preferred: High Stability";
             }
             else if (totalSwitches.Value <= 4)
             {
-                stabilityPillBg = "#475569"; stabilityPillColor = "#ffffff";
+                stabilityPillBg = "var(--c-sage)"; stabilityPillColor = "var(--c-white)";
                 stabilityLabel = "Moderate Stability";
             }
             else
             {
-                stabilityPillBg = "#991b1b"; stabilityPillColor = "#ffffff";
+                stabilityPillBg = "var(--c-error)"; stabilityPillColor = "var(--c-white)";
                 stabilityLabel = "Caution: Frequent Switches";
             }
 
             sb.Append($"""
-                <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px 12px; margin-bottom: 8px;">
+                <div style="background: var(--c-grey-soft); border: 1px solid var(--c-silver); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px;">
                   <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-                    <span style="font-size: 11px; font-weight: 700; color: #475569; letter-spacing: 0.04em; text-transform: uppercase;">CAREER STABILITY &amp; SWITCHES</span>
-                    <span style="background: {stabilityPillBg}; color: {stabilityPillColor}; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 12px;">{stabilityLabel}</span>
+                    <span style="font-weight: 700; color: var(--c-sage); text-transform: uppercase;">CAREER STABILITY &amp; SWITCHES</span>
+                    <span style="background: {stabilityPillBg}; color: {stabilityPillColor}; font-weight: 700; padding: 2px 8px; border-radius: 12px;">{Esc(stabilityLabel)}</span>
                   </div>
-                  <div style="font-size: 12px; color: #374151;"><strong>Total Company Switches:</strong> {totalSwitches.Value}</div>
+                  <div style="color: var(--c-graphite);"><strong>Total Company Switches:</strong> {totalSwitches.Value}</div>
                 </div>
                 """);
         }
@@ -1168,20 +1173,20 @@ public class GeminiService : IGeminiService
             if (skillsToShow.Count > 0)
             {
                 sb.Append("<div style=\"margin-bottom: 8px;\">");
-                sb.Append("<div style=\"font-size: 11px; font-weight: 700; color: #475569; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 6px;\">MANDATORY SKILLS BREAKDOWN</div>");
+                sb.Append("<div style=\"font-weight: 700; color: var(--c-sage); text-transform: uppercase; margin-bottom: 6px;\">MANDATORY SKILLS BREAKDOWN</div>");
 
                 foreach (var audit in skillsToShow)
                 {
-                    string borderColor = audit.ActuallyUsedInCareer ? "#10b981" : "#ef4444";
-                    string bgColor     = audit.ActuallyUsedInCareer ? "#f0fdf4" : "#fff1f2";
+                    string borderColor = audit.ActuallyUsedInCareer ? "var(--c-success)" : "var(--c-error)";
+                    string bgColor     = audit.ActuallyUsedInCareer ? "var(--c-success-bg)" : "var(--c-error-bg)";
                     string verdict     = audit.ActuallyUsedInCareer ? "Verified" : "Missing / Stuffed";
-                    string verdictColor= audit.ActuallyUsedInCareer ? "#15803d" : "#dc2626";
+                    string verdictColor= audit.ActuallyUsedInCareer ? "var(--c-success)" : "var(--c-error)";
 
                     sb.Append($"""
                         <div style="border-left: 3px solid {borderColor}; background: {bgColor}; padding: 6px 10px; margin-bottom: 4px; border-radius: 0 4px 4px 0;">
-                          <span style="font-weight: 600; font-size: 12px; color: #1e293b;">{audit.Technology}</span>
-                          <span style="font-size: 11px; font-weight: 600; color: {verdictColor}; margin-left: 6px;">[{verdict}]</span>
-                          <span style="font-size: 11px; color: #6b7280; margin-left: 4px;">— {audit.CareerEvidence}</span>
+                          <span style="font-weight: 600; color: var(--c-graphite);">{Esc(audit.Technology)}</span>
+                          <span style="font-weight: 600; color: {verdictColor}; margin-left: 6px;">[{Esc(verdict)}]</span>
+                          <span style="color: var(--c-sage); margin-left: 4px;">— {Esc(audit.CareerEvidence)}</span>
                         </div>
                         """);
                 }
@@ -1228,9 +1233,9 @@ public class GeminiService : IGeminiService
                     bool alreadyStyled = Regex.IsMatch(narrative, @"<span[^>]*>[^<]*" + Regex.Escape(skill) + @"[^<]*</span>", RegexOptions.IgnoreCase);
                     if (alreadyStyled) continue;
 
-                    string color = audit.ActuallyUsedInCareer ? "#166534" : "#991b1b";
-                    string bg    = audit.ActuallyUsedInCareer ? "#dcfce7" : "#fee2e2";
-                    string border= audit.ActuallyUsedInCareer ? "#bbf7d0" : "#fecaca";
+                    string color = audit.ActuallyUsedInCareer ? "var(--c-success)" : "var(--c-error)";
+                    string bg    = audit.ActuallyUsedInCareer ? "var(--c-success-bg)" : "var(--c-error-bg)";
+                    string border= audit.ActuallyUsedInCareer ? "var(--c-success)" : "var(--c-error)";
 
                     string pattern = @"(<[^>]+>)|((?<![\w#\+])" + Regex.Escape(skill) + @"(?![\w#\+]))";
                     narrative = Regex.Replace(narrative, pattern, m =>
@@ -1242,9 +1247,9 @@ public class GeminiService : IGeminiService
             }
 
             sb.Append($"""
-                <div style="border-top: 1px solid #e5e7eb; padding-top: 8px; margin-top: 4px;">
-                  <div style="font-size: 11px; font-weight: 700; color: #475569; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 4px;">OVERALL ASSESSMENT</div>
-                  <p style="margin: 0; line-height: 1.55; font-size: 13px; color: #1e293b;">{narrative}</p>
+                <div style="border-top: 1px solid var(--c-silver); padding-top: 8px; margin-top: 4px;">
+                  <div style="font-weight: 700; color: var(--c-sage); text-transform: uppercase; margin-bottom: 4px;">OVERALL ASSESSMENT</div>
+                  <p style="margin: 0; color: var(--c-graphite);">{narrative}</p>
                 </div>
                 """);
         }
@@ -1252,7 +1257,7 @@ public class GeminiService : IGeminiService
         string result = sb.ToString();
         if (string.IsNullOrWhiteSpace(result))
         {
-            return "<p style=\"margin: 0; line-height: 1.55; font-size: 13px; color: #1e293b;\">Profile evaluated against target job description.</p>";
+            return "<p style=\"margin: 0; color: var(--c-graphite);\">Profile evaluated against target job description.</p>";
         }
 
         return result;

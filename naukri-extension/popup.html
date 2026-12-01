@@ -1,12 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>cAnbIdate</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>paperclip</title>
+  <link rel="stylesheet" href="typography.css">
+  <link rel="stylesheet" href="colors.css">
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
@@ -14,20 +13,20 @@
     <!-- Header -->
     <header class="app-header">
       <div class="brand">
-        <div class="brand-mark" title="cAnbIdate">
-          <img src="icons/brand-mark.png" alt="cAnbIdate" class="brand-logo-img">
-        </div>
+        <!-- Official logomark (dark variation on light bg); no distortion -->
+        <img src="logomark-dark.svg" alt="" class="brand-mark-img" aria-hidden="true">
         <div class="brand-text-wrap">
-          <h1 class="brand-title">c<span class="ai-spark">A</span>nb<span class="ai-spark">I</span>date</h1>
+          <!-- Official wordmark artwork; never recreated with live text; no arbitrary tracking -->
+          <img src="wordmark-dark.svg" alt="paperclip" class="brand-wordmark">
           <p class="brand-sub">TALENT INTELLIGENCE &amp; RESUME AUDIT</p>
         </div>
       </div>
       <div class="header-right">
         <span id="resumeTick" class="resume-pill hidden" title="Attached CV detected on active page">
-          <span class="tick-mark">✓</span> Resume detected
+          <span class="tick-mark">âœ“</span> Resume detected
         </span>
         <div id="page-status" class="status-pill status-ready">Checking...</div>
-        <button type="button" id="toggleSettingsBtn" class="icon-btn" title="Settings">⚙</button>
+        <button type="button" id="toggleSettingsBtn" class="icon-btn" title="Settings">âš™</button>
       </div>
     </header>
 
@@ -41,8 +40,8 @@
       <!-- Gemini API Key Input -->
       <div class="form-group">
         <div class="label-row">
-          <label for="geminiApiKey" style="font-weight: 700; color: #0f172a;">Google Gemini API Key</label>
-          <a href="https://aistudio.google.com/app/apikey" target="_blank" class="link-btn">Get free key ↗</a>
+          <label for="geminiApiKey">Google Gemini API Key</label>
+          <a href="https://aistudio.google.com/app/apikey" target="_blank" class="link-btn">Get free key â†—</a>
         </div>
         <input 
           type="password" 
@@ -51,7 +50,7 @@
           placeholder="Paste Gemini API key (AIzaSy...)" 
           value="" 
         />
-        <span style="font-size: 10.5px; color: #64748b;">Stored locally in your browser. Forwarded to Gemini API.</span>
+        <span class="field-hint">Stored locally in your browser. Forwarded to Gemini API.</span>
       </div>
       
       <div class="form-group" style="margin-top: 4px;">
@@ -105,7 +104,7 @@
           <div class="label-row">
             <label for="mandatorySkills" class="label-mandatory">
               Mandatory Skills
-              <span class="priority-badge-high">Must-Have · Knockout</span>
+              <span class="priority-badge-high">Must-Have Â· Knockout</span>
             </label>
           </div>
           <input 
@@ -121,7 +120,7 @@
           <div class="label-row">
             <label for="preferredSkills" class="label-preferred">
               Skills
-              <span class="priority-badge-normal">Preferred · Bonus</span>
+              <span class="priority-badge-normal">Preferred Â· Bonus</span>
             </label>
           </div>
           <input 

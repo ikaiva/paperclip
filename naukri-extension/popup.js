@@ -132,7 +132,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       });
       await chrome.scripting.insertCSS({
         target: { tabId: tabId },
-        files: ['content.css']
+        files: ['typography.css', 'colors.css', 'content.css']
       });
     }
   }

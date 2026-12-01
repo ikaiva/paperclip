@@ -206,7 +206,7 @@
           <span class="naukri-ai-score-pill">${score}%</span>
           <span class="naukri-ai-tag">${statusLabel}</span>
         </div>
-        <span class="naukri-ai-branding" style="font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;letter-spacing:-0.03em;font-size:12px;font-weight:800;color:#0a1a31;">c<span style="color:#1c5ce0;font-weight:800;">A</span>nb<span style="color:#1c5ce0;font-weight:800;">I</span>date</span>
+        <img src="${chrome.runtime.getURL('wordmark-dark.svg')}" alt="paperclip" class="naukri-ai-wordmark">
       </div>
       <div class="naukri-ai-reasoning">
         ${evaluation.reasoning || 'Evaluated against job requirements.'}
@@ -366,7 +366,7 @@
     if (directViewer) {
       const text = cleanText(directViewer.innerText || directViewer.textContent || '');
       if (text && text.length > 50) {
-        console.log(`[cAnbIdate] Extracted ${text.length} chars from direct resume viewer container.`);
+        console.log(`[paperclip] Extracted ${text.length} chars from direct resume viewer container.`);
         return text;
       }
     }
@@ -541,11 +541,11 @@
           </div>
           <button type="button" class="naukri-ai-modal-close" id="closeAuditModalBtn">&times;</button>
         </div>
-        <div class="naukri-ai-modal-body" style="padding: 32px; text-align: center; color: #475569;">
-          <div style="font-size: 14px; font-weight: 600; color: #0f172a; margin-bottom: 6px;">
+        <div class="naukri-ai-modal-body" style="padding: 32px; text-align: center; color: var(--c-sage);">
+          <div style="color: var(--c-graphite); margin-bottom: 6px;">
             ${auditSubtitle}
           </div>
-          <div style="font-size: 12.5px; color: #64748b;">
+          <div style="color: var(--c-sage);">
             Cross-verifying mandatory skills against production experience and attached resume...
           </div>
         </div>
@@ -592,7 +592,7 @@
       } catch (endpointErr) {
         // If the dedicated endpoint is not found (404) or not implemented, seamlessly fall back to analyze-profile
         if (isLinkedIn && endpointErr.message && (endpointErr.message.includes('404') || endpointErr.message.includes('501'))) {
-          console.warn('[cAnbIdate] Falling back from /api/evaluate/linkedin-recruiter to /api/analyze-profile');
+          console.warn('[paperclip] Falling back from /api/evaluate/linkedin-recruiter to /api/analyze-profile');
           const fallbackEndpoint = `${cleanBase}/api/analyze-profile`;
           auditResult = await callApiThroughExtension(fallbackEndpoint, requestPayload, headers);
         } else {
@@ -755,8 +755,8 @@
             </div>
           </div>
           <div style="display:flex;align-items:center;gap:10px;">
-            <img src="${chrome.runtime.getURL('icons/brand-mark.png')}" style="height:20px;width:auto;" alt="cAnbIdate">
-            <span style="font-size:13px;font-weight:800;color:#0a1a31;letter-spacing:-0.03em;">c<span style="color:#1c5ce0;font-weight:800;">A</span>nb<span style="color:#1c5ce0;font-weight:800;">I</span>date</span>
+            <img src="${chrome.runtime.getURL('logomark-dark.svg')}" alt="" aria-hidden="true" style="height:20px;width:auto;">
+            <img src="${chrome.runtime.getURL('wordmark-dark.svg')}" alt="paperclip" class="naukri-ai-wordmark">
             <button type="button" class="naukri-ai-modal-close" id="closeAuditModalBtn">&times;</button>
           </div>
         </div>
@@ -777,11 +777,11 @@
           <!-- Strengths & Concerns -->
           <div class="naukri-ai-dual-grid">
             <div class="naukri-ai-pill-box box-strengths">
-              <div class="naukri-ai-section-title" style="color: #166534;">Key Strengths</div>
+              <div class="naukri-ai-section-title" style="color: var(--c-success);">Key Strengths</div>
               <ul class="naukri-ai-list">${strengthsHtml}</ul>
             </div>
             <div class="naukri-ai-pill-box box-redflags">
-              <div class="naukri-ai-section-title" style="color: #991b1b;">Areas of Concern & Gaps</div>
+              <div class="naukri-ai-section-title" style="color: var(--c-error);">Areas of Concern & Gaps</div>
               <ul class="naukri-ai-list">${redFlagsHtml}</ul>
             </div>
           </div>
@@ -790,7 +790,7 @@
           <div>
             <div class="naukri-ai-section-title" style="display: flex; justify-content: space-between; align-items: center;">
               <span>Recommended Screening Questions</span>
-              <span style="font-size: 11px; font-weight: normal; color: #64748b; text-transform: none;">2 Fundamental · 3 Advanced</span>
+              <span style="color: var(--c-sage);">2 Fundamental · 3 Advanced</span>
             </div>
             <div class="naukri-ai-questions-stack">${questionsHtml}</div>
           </div>
@@ -844,11 +844,11 @@
     );
 
     const apiKeyInjectionHtml = isApiKeyError ? `
-      <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 14px; margin-top: 14px; text-align: left;">
-        <div style="font-weight: 700; color: #0f172a; margin-bottom: 4px; font-size: 13px;">
+      <div style="background: var(--c-paper); border: 1px solid var(--c-silver); border-radius: 6px; padding: 14px; margin-top: 14px; text-align: left;">
+        <div style="color: var(--c-graphite); margin-bottom: 4px;">
           Inject Google Gemini API Key:
         </div>
-        <div style="font-size: 11.5px; color: #64748b; margin-bottom: 10px;">
+        <div style="color: var(--c-sage); margin-bottom: 10px;">
           Please enter your Gemini API key below to enable live AI candidate evaluations.
         </div>
         <div style="display: flex; gap: 8px;">
@@ -856,18 +856,18 @@
             type="password" 
             id="modalApiKeyInput" 
             placeholder="Paste your Gemini API key (AIzaSy...)" 
-            style="flex: 1; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px;"
+            style="flex: 1; padding: 7px 10px; border: 1px solid var(--c-silver); border-radius: 6px;"
           />
           <button 
             type="button" 
             id="modalSaveApiKeyBtn" 
-            style="background: #0f172a; color: #ffffff; padding: 7px 16px; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600;"
+            style="background: var(--c-ink); color: var(--c-white); padding: 7px 16px; border: none; border-radius: 6px; cursor: pointer;"
           >
             Save & Retry
           </button>
         </div>
-        <div style="margin-top: 8px; font-size: 11px;">
-          Don't have a key? <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color: #2563eb; text-decoration: underline;">Get a free API key at Google AI Studio ↗</a>
+        <div style="margin-top: 8px;">
+          Don't have a key? <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color: var(--c-info); text-decoration: underline;">Get a free API key at Google AI Studio ↗</a>
         </div>
       </div>
     ` : '';
@@ -876,7 +876,7 @@
       <div class="naukri-ai-modal-card">
         <div class="naukri-ai-modal-header">
           <div class="naukri-ai-modal-title-wrap">
-            <span class="naukri-ai-modal-score" style="background: #991b1b;">!</span>
+            <span class="naukri-ai-modal-score" style="background: var(--c-error);">!</span>
             <div>
               <div class="naukri-ai-modal-name">${isApiKeyError ? 'Gemini API Key Required' : 'Audit Notice'}</div>
               <span class="naukri-ai-modal-rec rec-reject">${isApiKeyError ? 'Configuration Required' : 'Incomplete'}</span>
@@ -886,14 +886,14 @@
         </div>
 
         <div class="naukri-ai-modal-body" style="padding: 24px;">
-          <div style="background: #fffafa; border: 1px solid #fecaca; border-radius: 6px; padding: 12px; color: #991b1b; font-size: 12.5px; line-height: 1.5;">
+          <div style="background: var(--c-error-bg); border: 1px solid var(--c-error); border-radius: 6px; padding: 12px; color: var(--c-error);">
             <strong>${isApiKeyError ? 'Gemini API Key is missing or invalid' : 'Unable to complete evaluation'}:</strong><br/>
             ${errorMsg}
           </div>
 
           ${apiKeyInjectionHtml}
 
-          <p style="margin-top: 14px; font-size: 11.5px; color: #64748b;">
+          <p style="margin-top: 14px; color: var(--c-sage);">
             Ensure that your .NET 10 API is running at <code>${apiUrl}</code> and that an opened candidate profile or resume is active on this tab.
           </p>
         </div>
@@ -939,11 +939,9 @@
       : '';
 
     const isLinkedIn = isLinkedInPlatform();
-    const btnLabel = isLinkedIn
-      ? 'c<span style="color:#60a5fa;font-weight:800;">A</span>nb<span style="color:#60a5fa;font-weight:800;">I</span>date Audit · LinkedIn'
-      : 'c<span style="color:#60a5fa;font-weight:800;">A</span>nb<span style="color:#60a5fa;font-weight:800;">I</span>date Audit';
+    const btnLabel = isLinkedIn ? 'paperclip Audit · LinkedIn' : 'paperclip Audit';
 
-    const brandIconImg = `<img src="${chrome.runtime.getURL('icons/brand-mark.png')}" style="height:17px;width:auto;vertical-align:middle;margin-right:4px;" alt="cAnbIdate">`;
+    const brandIconImg = `<img src="${chrome.runtime.getURL('logomark.svg')}" style="height:17px;width:auto;vertical-align:middle;margin-right:4px;" alt="paperclip">`;
 
     const floatBtn = document.createElement('button');
     floatBtn.id = 'naukriAiFloatAuditBtn';

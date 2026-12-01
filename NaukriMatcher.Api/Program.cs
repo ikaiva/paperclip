@@ -37,7 +37,7 @@ app.UseCors("ExtensionAndLocalhostPolicy");
 // Health check endpoint
 app.MapGet("/", () => Results.Ok(new
 {
-    Service = "cAnbIdate API",
+    Service = "paperclip API",
     Framework = ".NET 10",
     Status = "Healthy",
     Timestamp = DateTime.UtcNow
@@ -118,22 +118,6 @@ app.MapPost("/api/evaluate/linkedin-recruiter", async (ProfileAnalysisRequest re
     {
         var result = await geminiService.AnalyzeLinkedInProfileAsync(request.JobDescription, request.Profile, ct);
         return Results.Ok(result);
-    }
-    catch (NotImplementedException)
-    {
-        // Extension-to-backend plumbing is fully operational.
-        // Returns an informational result informing the user how to activate Gemini for LinkedIn.
-        return Results.Ok(new ProfileAnalysisResult(
-            request.Profile.CandidateId,
-            request.Profile.FullName ?? "LinkedIn Recruiter Candidate",
-            75,
-            "WORTH GOING FORWARD",
-            "<p style=\"color: #1e40af; font-weight: 600; line-height: 1.5;\">LinkedIn Recruiter integration is connected! To enable AI evaluations, implement AnalyzeLinkedInProfileAsync in GeminiService.cs.</p>",
-            new List<TechUsageAudit>(),
-            new List<string> { "Candidate profile extracted from LinkedIn Recruiter" },
-            new List<string>(),
-            new List<InterviewQuestionDto>()
-        ));
     }
     catch (Exception ex)
     {
