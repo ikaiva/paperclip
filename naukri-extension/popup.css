@@ -12,6 +12,9 @@ body {
   color: var(--c-graphite);
   width: 440px;
   overflow-x: hidden;
+  /* hide scrollbar, keep scrolling */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -126,3 +129,5 @@ output.stat-number { font-variant-numeric: tabular-nums; }
 
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; } }
+
+body::-webkit-scrollbar { display: none; }
