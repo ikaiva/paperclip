@@ -523,6 +523,10 @@
       modal = document.createElement('div');
       modal.id = 'naukriAiAuditModal';
       modal.className = 'naukri-ai-modal-overlay';
+      // a11y: dialog semantics
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-label', 'Candidate assessment');
       document.body.appendChild(modal);
     }
 
@@ -539,7 +543,7 @@
               <span class="naukri-ai-modal-rec rec-caution">Analyzing with AI...</span>
             </div>
           </div>
-          <button type="button" class="naukri-ai-modal-close" id="closeAuditModalBtn">&times;</button>
+          <button type="button" class="naukri-ai-modal-close" id="closeAuditModalBtn" aria-label="Close">&times;</button>
         </div>
         <div class="naukri-ai-modal-body" style="padding: 32px; text-align: center; color: var(--c-sage);">
           <div style="color: var(--c-graphite); margin-bottom: 6px;">
@@ -757,7 +761,7 @@
           <div style="display:flex;align-items:center;gap:10px;">
             <img src="${chrome.runtime.getURL('logomark-dark.svg')}" alt="" aria-hidden="true" style="height:20px;width:auto;">
             <img src="${chrome.runtime.getURL('wordmark-dark.svg')}" alt="paperclip" class="naukri-ai-wordmark">
-            <button type="button" class="naukri-ai-modal-close" id="closeAuditModalBtn">&times;</button>
+            <button type="button" class="naukri-ai-modal-close" id="closeAuditModalBtn" aria-label="Close">&times;</button>
           </div>
         </div>
 
@@ -882,7 +886,7 @@
               <span class="naukri-ai-modal-rec rec-reject">${isApiKeyError ? 'Configuration Required' : 'Incomplete'}</span>
             </div>
           </div>
-          <button type="button" class="naukri-ai-modal-close" id="closeAuditModalBtn">&times;</button>
+          <button type="button" class="naukri-ai-modal-close" id="closeAuditModalBtn" aria-label="Close">&times;</button>
         </div>
 
         <div class="naukri-ai-modal-body" style="padding: 24px;">
@@ -945,7 +949,9 @@
 
     const floatBtn = document.createElement('button');
     floatBtn.id = 'naukriAiFloatAuditBtn';
+    floatBtn.type = 'button';
     floatBtn.className = 'naukri-ai-profile-float-btn';
+    floatBtn.setAttribute('aria-label', isLinkedIn ? 'paperclip Audit · LinkedIn' : 'paperclip Audit');
     floatBtn.innerHTML = `
       ${resumeBadgeHtml}
       ${brandIconImg}
@@ -984,6 +990,11 @@
   if (isCandidateProfilePage()) {
     injectProfilePageFloatingButton();
   }
+
+  // a11y: Escape closes the assessment dialog (registered once)
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { const m = document.getElementById('naukriAiAuditModal'); if (m) m.remove(); }
+  });
 
   // ==========================================
   // SECTION 3: EXTENSION MESSAGE LISTENER

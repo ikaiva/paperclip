@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -22,19 +22,19 @@
         </div>
       </div>
       <div class="header-right">
-        <span id="resumeTick" class="resume-pill hidden" title="Attached CV detected on active page">
-          <span class="tick-mark">âœ“</span> Resume detected
+        <span id="resumeTick" class="resume-pill hidden" role="status" aria-live="polite" title="Attached CV detected on active page">
+          <span class="tick-mark" aria-hidden="true">âœ“</span> Resume detected
         </span>
-        <div id="page-status" class="status-pill status-ready">Checking...</div>
-        <button type="button" id="toggleSettingsBtn" class="icon-btn" title="Settings">âš™</button>
+        <div id="page-status" class="status-pill status-ready" role="status" aria-live="polite" aria-atomic="true">Checking pageâ€¦</div>
+        <button type="button" id="toggleSettingsBtn" class="icon-btn" title="Settings" aria-label="Settings" aria-expanded="false" aria-controls="settingsPanel">âš™</button>
       </div>
     </header>
 
     <!-- Collapsible Settings Panel -->
-    <section id="settingsPanel" class="settings-panel hidden">
+    <section id="settingsPanel" class="settings-panel hidden" aria-label="Settings and configuration" role="region">
       <div class="settings-header">
-        <span>Settings & Configuration</span>
-        <button type="button" id="closeSettingsBtn" class="close-btn">&times;</button>
+        <h2 class="settings-title">Settings &amp; Configuration</h2>
+        <button type="button" id="closeSettingsBtn" class="close-btn" aria-label="Close settings">&times;</button>
       </div>
 
       <!-- Gemini API Key Input -->
@@ -49,14 +49,17 @@
           class="form-control" 
           placeholder="Paste Gemini API key (AIzaSy...)" 
           value="" 
+          autocomplete="off"
+          spellcheck="false"
+          aria-describedby="geminiKeyHint"
         />
-        <span class="field-hint">Stored locally in your browser. Forwarded to Gemini API.</span>
+        <span class="field-hint" id="geminiKeyHint">Stored locally in your browser. Forwarded to Gemini API. Never shared elsewhere.</span>
       </div>
       
       <div class="form-group" style="margin-top: 4px;">
         <div class="label-row">
           <label for="apiUrl">Backend API URL</label>
-          <button type="button" id="toggleHttpBtn" class="link-btn">Use HTTPS (5001)</button>
+          <button type="button" id="toggleHttpBtn" class="link-btn" aria-pressed="false">Use HTTPS (5001)</button>
         </div>
         <input 
           type="text" 
@@ -64,7 +67,12 @@
           class="form-control" 
           placeholder="http://localhost:5000" 
           value="http://localhost:5000" 
+          inputmode="url"
+          autocomplete="off"
+          spellcheck="false"
+          aria-describedby="apiUrlHint"
         />
+        <span class="field-hint" id="apiUrlHint">Local paperclip API. HTTPS (5001) optional for local certs.</span>
       </div>
     </section>
 
@@ -91,9 +99,13 @@
               class="form-control" 
               min="0" 
               max="180" 
+              step="1"
               value="30" 
+              inputmode="numeric"
+              aria-describedby="maxNoticeHint"
             />
-            <span class="input-suffix">days</span>
+            <span class="input-suffix" aria-hidden="true">days</span>
+            <span class="sr-only" id="maxNoticeHint">Maximum acceptable notice period in days; 0 disables the knockout.</span>
           </div>
         </div>
       </div>
@@ -145,47 +157,47 @@
       </div>
 
       <!-- Action Buttons -->
-      <div class="action-buttons-stack">
-        <button id="deepAuditBtn" class="btn btn-primary">
-          <span class="btn-text">Deep Analyze Opened Profile & Resume</span>
-          <span class="btn-spinner hidden"></span>
+      <div class="action-buttons-stack" role="group" aria-label="Actions">
+        <button type="button" id="deepAuditBtn" class="btn btn-primary" aria-busy="false">
+          <span class="btn-text">Deep Analyze Opened Profile &amp; Resume</span>
+          <span class="btn-spinner hidden" aria-hidden="true"></span>
         </button>
 
-        <button id="linkedInAuditBtn" class="btn btn-linkedin" title="Extract and audit candidate profile from LinkedIn Recruiter">
+        <button type="button" id="linkedInAuditBtn" class="btn btn-linkedin" title="Audit candidate profile from LinkedIn Recruiter" aria-busy="false">
           <svg class="btn-icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
             <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.79v8.37H6.46v-8.37M7.86 6.55a1.63 1.63 0 0 0-1.63 1.63c0 .9.73 1.63 1.63 1.63.9 0 1.63-.73 1.63-1.63 0-.9-.73-1.63-1.63-1.63Z"/>
           </svg>
           <span class="btn-text">Analyze LinkedIn Recruiter Profile</span>
-          <span class="btn-spinner hidden"></span>
+          <span class="btn-spinner hidden" aria-hidden="true"></span>
         </button>
 
-        <button id="evaluateBtn" class="btn btn-secondary">
+        <button type="button" id="evaluateBtn" class="btn btn-secondary" aria-busy="false">
           <span class="btn-text">Evaluate Search Page Cards</span>
-          <span class="btn-spinner hidden"></span>
+          <span class="btn-spinner hidden" aria-hidden="true"></span>
         </button>
       </div>
 
       <!-- Status Alert Box -->
-      <div id="statusAlert" class="alert hidden"></div>
+      <div id="statusAlert" class="alert hidden" role="status" aria-live="polite" aria-atomic="true"></div>
 
       <!-- Results Summary Panel (For search page) -->
-      <div id="resultsPanel" class="results-panel hidden">
+      <section id="resultsPanel" class="results-panel hidden" aria-label="Evaluation summary" aria-live="polite">
         <div class="results-header">Evaluation Summary</div>
         <div class="stats-grid">
           <div class="stat-card worth-opening">
-            <div class="stat-number" id="countWorth">0</div>
+            <output class="stat-number" id="countWorth" aria-label="Strong fit">0</output>
             <div class="stat-label">Strong Fit</div>
           </div>
           <div class="stat-card maybe">
-            <div class="stat-number" id="countMaybe">0</div>
+            <output class="stat-number" id="countMaybe" aria-label="Review">0</output>
             <div class="stat-label">Review</div>
           </div>
           <div class="stat-card skip">
-            <div class="stat-number" id="countSkip">0</div>
+            <output class="stat-number" id="countSkip" aria-label="Pass">0</output>
             <div class="stat-label">Pass</div>
           </div>
         </div>
-      </div>
+      </section>
     </main>
 
     <!-- Footer -->

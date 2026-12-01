@@ -27,17 +27,19 @@ document.addEventListener('DOMContentLoaded', async () => {
   const countMaybe = document.getElementById('countMaybe');
   const countSkip = document.getElementById('countSkip');
 
-  // 1. Settings Drawer Toggle
+  // 1. Settings Drawer Toggle (a11y: aria-expanded kept in sync)
+  function setSettingsOpen(open) {
+    if (!settingsPanel || !toggleSettingsBtn) return;
+    settingsPanel.classList.toggle('hidden', !open);
+    toggleSettingsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
   if (toggleSettingsBtn && settingsPanel) {
     toggleSettingsBtn.addEventListener('click', () => {
-      settingsPanel.classList.toggle('hidden');
+      setSettingsOpen(settingsPanel.classList.contains('hidden'));
     });
   }
-
   if (closeSettingsBtn && settingsPanel) {
-    closeSettingsBtn.addEventListener('click', () => {
-      settingsPanel.classList.add('hidden');
-    });
+    closeSettingsBtn.addEventListener('click', () => setSettingsOpen(false));
   }
 
   // 2. Restore stored inputs
@@ -85,9 +87,11 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (current.includes('5001')) {
         apiUrlInput.value = current.replace('https://localhost:5001', 'http://localhost:5000');
         toggleHttpBtn.textContent = 'Use HTTPS (5001)';
+        toggleHttpBtn.setAttribute('aria-pressed', 'false');
       } else {
         apiUrlInput.value = current.replace('http://localhost:5000', 'https://localhost:5001');
         toggleHttpBtn.textContent = 'Use HTTP (5000)';
+        toggleHttpBtn.setAttribute('aria-pressed', 'true');
       }
       saveForm();
     });
