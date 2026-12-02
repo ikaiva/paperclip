@@ -1,8 +1,8 @@
-{
+﻿{
   "manifest_version": 3,
   "name": "paperclip",
   "version": "1.0.0",
-  "description": "Paperclip Â· evaluates Naukri & LinkedIn candidate profiles against Job Descriptions using .NET 10 & Gemini AI",
+  "description": "Paperclip Ã‚Â· evaluates Naukri & LinkedIn candidate profiles against Job Descriptions using .NET 10 & Gemini AI",
   "permissions": [
     "activeTab",
     "scripting",
@@ -21,25 +21,15 @@
   },
   "action": {
     "default_popup": "popup.html",
-    "default_icon": {
-      "16": "icons/icon16.png",
-      "32": "icons/icon32.png",
-      "48": "icons/icon48.png",
-      "128": "icons/icon128.png"
-    },
+    "default_icon": { "16": "icons/icon16-dark.png", "32": "icons/icon32-dark.png", "48": "icons/icon48-dark.png", "128": "icons/icon128-dark.png" },
     "theme_icons": [
-      { "light": "icons/icon16.png",   "dark": "icons/icon16-dark.png",   "size": 16 },
-      { "light": "icons/icon32.png",   "dark": "icons/icon32-dark.png",   "size": 32 },
-      { "light": "icons/icon48.png",   "dark": "icons/icon48-dark.png",   "size": 48 },
-      { "light": "icons/icon128.png",  "dark": "icons/icon128-dark.png",  "size": 128 }
+      { "light": "icons/icon16-dark.png", "dark": "icons/icon16-dark.png",   "size": 16 },
+      { "light": "icons/icon32-dark.png", "dark": "icons/icon32-dark.png",   "size": 32 },
+      { "light": "icons/icon48-dark.png", "dark": "icons/icon48-dark.png",   "size": 48 },
+      { "light": "icons/icon128-dark.png", "dark": "icons/icon128-dark.png",  "size": 128 }
     ]
   },
-  "icons": {
-    "16": "icons/icon16.png",
-    "32": "icons/icon32.png",
-    "48": "icons/icon48.png",
-    "128": "icons/icon128.png"
-  },
+  "icons": { "16": "icons/icon16-dark.png", "32": "icons/icon32-dark.png", "48": "icons/icon48-dark.png", "128": "icons/icon128-dark.png" },
   "content_scripts": [
     {
       "matches": [
