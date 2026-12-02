@@ -759,7 +759,7 @@
             </div>
           </div>
           <div style="display:flex;align-items:center;gap:10px;">
-            <img src="${chrome.runtime.getURL('logomark-dark.svg')}" alt="" aria-hidden="true" style="height:20px;width:auto;">
+            <img src="${chrome.runtime.getURL('trial-dark.svg')}" alt="" aria-hidden="true" style="height:20px;width:auto;">
             <img src="${chrome.runtime.getURL('wordmark-dark.svg')}" alt="paperclip" class="naukri-ai-wordmark">
             <button type="button" class="naukri-ai-modal-close" id="closeAuditModalBtn" aria-label="Close">&times;</button>
           </div>
@@ -945,7 +945,7 @@
     const isLinkedIn = isLinkedInPlatform();
     const btnLabel = isLinkedIn ? 'paperclip Audit · LinkedIn' : 'paperclip Audit';
 
-    const brandIconImg = `<img src="${chrome.runtime.getURL('logomark.svg')}" style="height:17px;width:auto;vertical-align:middle;margin-right:4px;" alt="paperclip">`;
+    const brandIconImg = `<img src="${chrome.runtime.getURL('trial-light.svg')}" style="height:17px;width:auto;vertical-align:middle;margin-right:4px;" alt="paperclip">`;
 
     const floatBtn = document.createElement('button');
     floatBtn.id = 'naukriAiFloatAuditBtn';

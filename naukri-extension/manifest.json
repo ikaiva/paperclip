@@ -1,4 +1,4 @@
-﻿{
+{
   "manifest_version": 3,
   "name": "paperclip",
   "version": "1.0.0",
@@ -58,7 +58,7 @@
   ],
   "web_accessible_resources": [
     {
-      "resources": ["icons/*", "fonts/*", "typography.css", "colors.css", "logomark.svg", "logomark-dark.svg", "logomark-current.svg", "wordmark.svg", "wordmark-dark.svg", "wordmark-current.svg"],
+      "resources": ["icons/*", "fonts/*", "typography.css", "colors.css", "trial.svg", "trial-light.svg", "trial-dark.svg", "trial-current.svg", "wordmark.svg", "wordmark-dark.svg", "wordmark-current.svg"],
       "matches": [
         "https://*.naukri.com/*",
         "https://*.linkedin.com/*",
