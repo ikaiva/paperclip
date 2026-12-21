@@ -158,16 +158,27 @@ section[id], [id="waitlist"] { scroll-margin-top: calc(var(--header-h) + 16px); 
   margin-top: var(--s-3);
 }
 
+/* Quote treatment: decorative quotation marks (typographic, no rules or
+   borders). Applied to every .pull-quote on the page, all viewports. */
 .pull-quote {
-  font-size: clamp(21px, 2.4vw, 28px);
-  line-height: 1.4;
+  font-size: var(--fs-lede);
+  line-height: 1.6;
   font-weight: 500;
-  letter-spacing: -0.01em;
   color: var(--c-ink);
-  max-width: 46ch;
+  max-width: 60ch;
   margin: var(--s-6) 0 0;
-  padding-top: var(--s-3);
-  border-top: 2px solid var(--c-ink);
+}
+.pull-quote::before {
+  content: "\201C";
+  display: block;
+  font-size: clamp(44px, 5vw, 64px);
+  line-height: 1;
+  color: var(--c-sage);
+  margin-bottom: var(--s-1);
+}
+.pull-quote::after {
+  content: "\201D";
+  color: var(--c-sage);
 }
 
 /* --------------------------------------------------------------- buttons */
@@ -831,7 +842,6 @@ section[id], [id="waitlist"] { scroll-margin-top: calc(var(--header-h) + 16px); 
   .hero-grid { padding: var(--s-6) 0; gap: var(--s-4); }
   .problem-item { padding: var(--s-3) 0; }
   .stage { margin-top: var(--s-6); padding-top: var(--s-4); }
-  .pull-quote {padding-top: var(--s-2); }
   .faq-list { margin-top: var(--s-3); }
 
   /* --- type: mobile-appropriate scale, headline stays dominant ------- */
