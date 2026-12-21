@@ -813,3 +813,48 @@ section[id], [id="waitlist"] { scroll-margin-top: calc(var(--header-h) + 16px); 
   .footer-grid { grid-template-columns: 1fr; gap: var(--s-4); }
   .header-actions .btn-sm { padding: 8px 12px; }
 }
+
+/* ============================================================ mobile copy
+   Variant system: .d-only = desktop copy (hidden ≤767px),
+   .m-only = mobile copy (hidden ≥768px). Visibility only — no desktop
+   element, style or interaction is altered by these two classes. */
+.m-only { display: none; }
+
+@media (max-width: 767px) {
+  /* --- copy swap: mobile sees the condensed variant ------------------ */
+  .d-only { display: none !important; }
+  .m-only { display: block; }
+
+  /* --- vertical rhythm: tighter, but not compressed ------------------ */
+  .section { padding: var(--s-8) 0; }
+  .cta-band { padding: var(--s-8) 0; }
+  .hero-grid { padding: var(--s-6) 0; gap: var(--s-4); }
+  .problem-item { padding: var(--s-3) 0; }
+  .stage { margin-top: var(--s-6); padding-top: var(--s-4); }
+  .pull-quote { margin-top: var(--s-4); padding-top: var(--s-2); }
+  .faq-list { margin-top: var(--s-3); }
+
+  /* --- type: mobile-appropriate scale, headline stays dominant ------- */
+  h1 { font-size: clamp(32px, 8.5vw, 40px); }
+  h2 { font-size: clamp(27px, 7vw, 33px); }
+
+  /* --- touch targets (WCAG 2.5.8 / comfortable tapping) -------------- */
+  .hero-actions { gap: 10px; }
+  .hero-actions .btn { flex: 1 1 100%; min-height: 48px; }
+  .header-actions .btn, .nav-toggle { min-height: 44px; }
+
+  /* --- proof density: keep the visuals, tighten their chrome --------- */
+  .mock-head { flex-wrap: wrap; }
+  .mock-body { padding: 12px; gap: 10px; }
+  .certainty { padding: var(--s-3); }
+  .certainty-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); }
+  .certainty-num { font-size: clamp(30px, 9vw, 40px); }
+  .certainty-item dd { font-size: 13px; }
+}
+
+/* Very small screens (375/390/430): the header CTA and Menu button
+   compete for width — the hero CTA and the menu's own waitlist link
+   keep the conversion action one tap away at all times. */
+@media (max-width: 480px) {
+  .header-actions .btn { display: none; }
+}

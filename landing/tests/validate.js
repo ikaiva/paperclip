@@ -351,6 +351,49 @@ check('H10 min-width:0 grid guards against overflow',
 check('H11 page ships at owner-approved default scale (root zoom 0.9)',
   /(^|[^-\w])html\s*\{[^}]*zoom:\s*0\.9/.test(css));
 
+/* ============================== M. mobile-only experience (≤767px) */
+const mEls = Array.from(doc.querySelectorAll('.m-only'));
+const dEls = Array.from(doc.querySelectorAll('.d-only'));
+const mText = mEls.map((e) => e.textContent).join(' ').replace(/\s+/g, ' ').trim();
+
+check('M1 dedicated mobile breakpoint (max-width: 767px) present',
+  css.includes('max-width: 767px'));
+check('M2 variant system: .m-only hidden by default, .d-only hidden at ≤767 with !important',
+  /\.m-only\s*\{\s*display:\s*none/.test(css) &&
+  /\.d-only\s*\{\s*display:\s*none\s*!important/.test(css));
+check('M3 copy variants across every section (≥18 mobile, ≥25 desktop-only)',
+  mEls.length >= 18 && dEls.length >= 25);
+check('M4 key mobile strings present (condensed but meaning-preserving)',
+  [
+    "Paperclip evaluates candidates' evidence against your role",
+    'Keywords are not proof',
+    'after the time is spent',
+    'not keyword similarity',
+    'same published, versioned configuration',
+    'planned — not yet available',
+    'exactly what the team needs',
+    'never treated as proof of a missing capability',
+    'a more informed version of the process you already run',
+    "See what's supported, partial and unknown"
+  ].every((s) => mText.includes(s)));
+check('M5 mobile copy carries no forbidden claims, hype or invented stats',
+  FORBIDDEN.every((re) => !re.test(mText)) &&
+  !/\b\d{1,3}%/.test(mText) &&
+  !/\b(testimonial|trusted by|rated )\b/i.test(mText) &&
+  !/\b(saves?|reduced?|faster|increase[ds]?)\s+\d+/i.test(mText));
+check('M6 material qualifications retained on mobile (planned AI + Naukri-in-progress + recruiter authority)',
+  /planned/i.test(mText) &&
+  Array.from(doc.querySelectorAll('p')).some((p) =>
+    p.textContent.includes('beginning with Naukri') &&
+    !p.classList.contains('d-only')) &&
+  doc.body.textContent.includes('Final decisions stay yours.') &&
+  doc.body.textContent.includes('The final hiring decision belongs to the human recruiter.'));
+check('M7 desktop copy untouched: every B1 approved string still in source (d-only only hides it)',
+  missingCopy.length === 0);
+check('M8 CTA behaviour unchanged on mobile (form, links, wording all present in DOM)',
+  doc.getElementById('waitlistForm') !== null &&
+  ctaBtns.length > 0 && allCtas.length >= 4);
+
 /* ================================================== I. dynamic behaviour */
 function loadPage() {
   const errors = [];

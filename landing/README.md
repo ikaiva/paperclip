@@ -12,7 +12,7 @@
 | `styles.css` | Design foundation: tokens in `:root` only (brief §7), IBM Plex Sans + Mono, responsive breakpoints 1024/860/640, reduced-motion, focus states |
 | `app.js` | Interactions: mobile menu (aria-expanded + Escape), FAQ accordion, waitlist validation + honest stub, subtle IntersectionObserver reveal (progressive — content visible without JS) |
 | `assets/` | Brand artwork (logomark, wordmark) + IBM Plex Sans/Mono woff2 + license, copied unmodified from `web/assets` |
-| `tests/validate.js` | 81-check acceptance harness mapping to brief §18 |
+| `tests/validate.js` | 91-check acceptance harness mapping to brief §18 + mobile-variant coverage (section M) |
 
 ## Section-by-section notes
 
@@ -34,6 +34,10 @@
 - Valid email → honest message: **"The waitlist isn't connected yet — your address was not sent or saved."** Never a fake success (harness I9/I10).
 - No `fetch`, no storage, no cookies, no analytics, no external requests anywhere in this folder (harness F1–F3).
 - `app.js` contains the reserved `loading`/`success` state names and an `INTEGRATION POINT` (`submitWaitlist()`): wire the real endpoint there; never resolve success without a real stored registration.
+
+## Mobile experience (≤767px)
+
+Mobile is a **content variant, not a shrunken desktop**: `.d-only` elements (desktop copy) hide and `.m-only` elements (condensed mobile copy) appear below 767px — visibility-only, so desktop/laptop/tablet rendering, copy and interactions are byte-identical to the approved version. 19 mobile copy variants across hero, problem, product, how-it-works, differentiation, story, trust, workflow and final CTA; product visuals, all five trust principles, FAQ (8 questions) and every material qualification (planned features, Naukri-in-progress, recruiter authority) are retained. Mobile-only layout rules (rhythm, type scale, 48px touch targets, 2-column certainty strip, header-CTA yield ≤480px) live in one scoped `@media (max-width: 767px)` block. Harness section M (8 checks) locks the system.
 
 ## Running
 
