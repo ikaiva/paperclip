@@ -49,7 +49,9 @@ check('A2 meta description exactly per brief §15',
 check('A3 Open Graph metadata present',
   ['og:type', 'og:site_name', 'og:title', 'og:description'].every((p) =>
     html.includes(`property="${p}"`)));
-check('A4 Twitter card present', html.includes('name="twitter:card"'));
+check('A4 Twitter card present and requests the large-image format only',
+  html.includes('name="twitter:card" content="summary_large_image"') &&
+  !/name="twitter:card" content="summary"/.test(html));
 check('A5 favicon present + file exists',
   html.includes('rel="icon"') && fs.existsSync(path.join(root, 'assets/logomark-current.svg')));
 check('A6 canonical present and equals the confirmed production homepage',
@@ -76,12 +78,17 @@ check('A6c og:image asset exists on disk with exact 1200x630 PNG dimensions',
   })());
 check('A6d twitter card is summary_large_image with image matching og:image',
   html.includes('name="twitter:card" content="summary_large_image"') &&
-  html.includes('name="twitter:image" content="https://paperclipbyikaiva.vercel.app/assets/og-image.png"'));
+  html.includes('name="twitter:image" content="https://paperclipbyikaiva.vercel.app/assets/og-image.png"') &&
+  // large-card safety: the shared image must be the full 1200x630 landscape
+  // asset, never an icon/favicon/thumbnail path
+  html.includes('property="og:image" content="https://paperclipbyikaiva.vercel.app/assets/og-image.png"') &&
+  !/\.(ico|svg)(?=")/.test((html.match(/property="og:image" content="[^"]+"/) || [''])[0]) &&
+  !/name="twitter:card" content="summary"/.test(html));
 check('A6e no duplicate Open Graph / Twitter tags',
   (() => {
     const props = ['og:type', 'og:site_name', 'og:title', 'og:description', 'og:url',
       'og:image', 'og:image:width', 'og:image:height', 'og:image:type', 'og:image:alt'];
-    const names = ['twitter:card', 'twitter:title', 'twitter:description', 'twitter:image'];
+    const names = ['twitter:card', 'twitter:title', 'twitter:description', 'twitter:image', 'twitter:image:alt'];
     return props.every((p) => (html.match(new RegExp(`property="${p}"`, 'g')) || []).length === 1) &&
       names.every((n) => (html.match(new RegExp(`name="${n}"`, 'g')) || []).length === 1);
   })());
