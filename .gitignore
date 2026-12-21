@@ -1,0 +1,54 @@
+﻿# Paperclip repository-wide exclusions
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+!.env.*.example
+**/appsettings.Production.json
+**/*.local.json
+**/secrets/
+**/certificates/
+
+# .NET build output
+**/[Bb]in/
+**/[Oo]bj/
+**/[Dd]ebug/
+**/[Rr]elease/
+**/[Ll]og/
+**/[Ll]ogs/
+**/.vs/
+**/*.user
+**/*.userosscache
+**/*.sln.docstates
+**/*.suo
+
+# Node and frontend build output
+**/node_modules/
+**/dist/
+**/coverage/
+**/.next/
+**/.vite/
+**/.turbo/
+
+# General build output
+**/build/
+**/out/
+**/artifacts/
+**/TestResults/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.bak
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp

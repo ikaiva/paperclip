@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "paperclip",
+  "version": "1.0.0",
+  "description": "Paperclip · evaluates Naukri and LinkedIn candidate evidence against your global active role, using the backend configuration version.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://*.naukri.com/*",
+    "https://*.linkedin.com/*",
+    "http://*/*",
+    "https://*/*",
+    "file://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16-dark.png", "32": "icons/icon32-dark.png", "48": "icons/icon48-dark.png", "128": "icons/icon128-dark.png" },
+    "theme_icons": [
+      { "light": "icons/icon16-dark.png", "dark": "icons/icon16-dark.png",   "size": 16 },
+      { "light": "icons/icon32-dark.png", "dark": "icons/icon32-dark.png",   "size": 32 },
+      { "light": "icons/icon48-dark.png", "dark": "icons/icon48-dark.png",   "size": 48 },
+      { "light": "icons/icon128-dark.png", "dark": "icons/icon128-dark.png",  "size": 128 }
+    ]
+  },
+  "icons": { "16": "icons/icon16-dark.png", "32": "icons/icon32-dark.png", "48": "icons/icon48-dark.png", "128": "icons/icon128-dark.png" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.naukri.com/*",
+        "https://*.linkedin.com/*",
+        "http://localhost/*",
+        "https://localhost/*",
+        "file://*/*"
+      ],
+      "js": ["api.js", "content.js"],
+      "css": ["typography.css", "colors.css", "content.css"],
+      "all_frames": true,
+      "match_about_blank": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/*", "fonts/*", "typography.css", "colors.css", "logomark-current.svg", "wordmark.svg", "wordmark-dark.svg", "wordmark-current.svg"],
+      "matches": [
+        "https://*.naukri.com/*",
+        "https://*.linkedin.com/*",
+        "http://localhost/*",
+        "https://localhost/*",
+        "file://*/*"
+      ]
+    }
+  ]
+}

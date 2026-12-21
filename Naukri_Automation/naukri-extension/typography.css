@@ -1,0 +1,143 @@
+/* =============================================================================
+   PAPERCLIP — TYPOGRAPHY SYSTEM v1.0
+   Brand Identity Guidelines · Typography Standards
+   "Structure without uniformity. One family. Two voices. One coherent identity."
+
+   Single source of truth. Every component references these tokens; nothing
+   defines arbitrary font-family / font-size / font-weight / tracking inline.
+
+   Primary   : IBM Plex Sans  (400/500/600/700)
+   Supporting: IBM Plex Mono  (400/500)  — structure, IDs, timestamps, metadata
+   Wordmark  : customised IBM Plex Sans Medium 500 — SEPARATE official artwork
+               (this file styles running text; it never recreates the wordmark)
+
+   Fonts are self-hosted official IBM Plex WOFF2 (SIL OFL — see fonts/).
+   ============================================================================= */
+
+/* ---- @font-face : IBM Plex Sans ----------------------------------------- */
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("chrome-extension://__MSG_@@extension_id__/fonts/IBMPlexSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("chrome-extension://__MSG_@@extension_id__/fonts/IBMPlexSans-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("chrome-extension://__MSG_@@extension_id__/fonts/IBMPlexSans-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("chrome-extension://__MSG_@@extension_id__/fonts/IBMPlexSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---- @font-face : IBM Plex Mono ----------------------------------------- */
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("chrome-extension://__MSG_@@extension_id__/fonts/IBMPlexMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("chrome-extension://__MSG_@@extension_id__/fonts/IBMPlexMono-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---- Tokens ------------------------------------------------------------- */
+:root {
+  /* Font families */
+  --font-primary: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  /* aliases used across components */
+  --font-sans: var(--font-primary);
+
+  /* Font weights — every weight has a defined purpose */
+  --weight-regular: 400;   /* primary reading */
+  --weight-medium: 500;    /* hierarchy / importance; wordmark; emphasis */
+  --weight-semibold: 600;  /* strong emphasis; headings in tables/components */
+  --weight-bold: 700;      /* exceptional emphasis only */
+
+  /* Display and heading scale (desktop) */
+  --text-display: 56px;  --line-display: 64px;  --tracking-display: -1.2px;
+  --text-h1: 42px;       --line-h1: 50px;       --tracking-h1: -0.8px;
+  --text-h2: 32px;       --line-h2: 40px;       --tracking-h2: -0.5px;
+  --text-h3: 24px;       --line-h3: 32px;       --tracking-h3: -0.2px;
+  --text-h4: 20px;       --line-h4: 28px;       --tracking-h4: 0px;
+  --text-h5: 18px;       --line-h5: 26px;       --tracking-h5: 0px;
+
+  /* Body scale */
+  --text-body-lg: 18px;  --line-body-lg: 28px;
+  --text-body: 16px;     --line-body: 24px;
+  --text-body-sm: 14px;  --line-body-sm: 20px;
+  --text-caption: 12px;  --line-caption: 16px;
+  --text-micro: 11px;    --line-micro: 16px;   /* sparingly; legible; uppercase */
+
+  /* Letter spacing */
+  --tracking-body: 0px;
+  --tracking-button: 0px;
+  --tracking-uppercase: 0.8px;   /* small uppercase labels */
+  --tracking-mono: 0px;
+
+  /* Reading measure */
+  --measure-hero: 720px;
+  --measure-heading: 600px;
+  --measure-body: 680px;
+  --measure-report: 760px;
+}
+
+/* ---- Base --------------------------------------------------------------- */
+body {
+  font-family: var(--font-primary);
+  font-size: var(--text-body);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-body);
+  letter-spacing: var(--tracking-body);
+}
+
+/* Heading semantics handled per-component; no arbitrary inline fonts */
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-primary); letter-spacing: 0; }
+
+/* Monospace is ONLY for structured/technical metadata */
+code,
+kbd,
+samp,
+pre,
+.metadata,
+.reference-id,
+.candidate-id,
+.reference-number,
+.font-mono {
+  font-family: var(--font-mono);
+  font-weight: var(--weight-regular);
+  letter-spacing: var(--tracking-mono);
+}
+
+/* No justified text; left aligned by default */
+p { text-align: left; }
+
+/* Small uppercase labels */
+.pc-label-uppercase {
+  font-family: var(--font-primary);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-medium);
+  line-height: var(--line-micro);
+  letter-spacing: var(--tracking-uppercase);
+  text-transform: uppercase;
+}

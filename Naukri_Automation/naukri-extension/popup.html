@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paperclip</title>
+  <link rel="stylesheet" href="typography.css">
+  <link rel="stylesheet" href="colors.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!--
+    Paperclip popup — redesigned per extension-design/02_POPUP_UI_SPEC.md.
+    Shared context (auth + global active role + platform) comes from the API
+    seam (api.js). This markup contains no local JD, no API key field, no
+    scoring controls, and no legacy verdict vocabulary.
+  -->
+  <div class="popup-container">
+
+    <!-- 1. Header ------------------------------------------------------- -->
+    <header class="app-header">
+      <div class="brand">
+        <!-- Official logomark; no distortion, no recreated wordmark -->
+        <img src="logomark-current.svg" alt="" class="brand-mark-img" aria-hidden="true">
+        <div class="brand-text-wrap">
+          <img src="wordmark-dark.svg" alt="Paperclip" class="brand-wordmark">
+          <p class="brand-sub">Hiring-decision intelligence</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <button type="button" id="authChip" class="auth-chip auth-unknown" aria-live="polite">
+          <span class="auth-dot" aria-hidden="true"></span>
+          <span id="authChipText">Checking&hellip;</span>
+        </button>
+        <button type="button" id="openWebHeader" class="icon-btn" title="Open web app" aria-label="Open web app">&#8599;</button>
+        <button type="button" id="toggleSettingsBtn" class="icon-btn" title="Settings" aria-label="Settings" aria-expanded="false" aria-controls="settingsPanel">&#9881;</button>
+      </div>
+    </header>
+
+    <!-- 2. State banner (blockers: auth, role, platform, provider) ------ -->
+    <div id="stateBanner" class="state-banner hidden" role="status" aria-live="polite" aria-atomic="true">
+      <span id="bannerIcon" class="banner-icon" aria-hidden="true">&#9679;</span>
+      <div class="banner-body">
+        <p id="bannerText" class="banner-text"></p>
+        <button type="button" id="bannerAction" class="banner-action hidden"></button>
+      </div>
+      <button type="button" id="bannerDismiss" class="banner-dismiss hidden" aria-label="Dismiss notice">&times;</button>
+    </div>
+
+    <!-- 3. Settings (minimal — no local secrets, no local role config) -- -->
+    <section id="settingsPanel" class="settings-panel hidden" role="region" aria-label="Settings">
+      <div class="settings-header">
+        <h2 class="settings-title">Settings</h2>
+        <button type="button" id="closeSettingsBtn" class="close-btn" aria-label="Close settings">&times;</button>
+      </div>
+      <ul class="settings-list">
+        <li><button type="button" id="openWebSettings" class="settings-link">Open web app settings</button></li>
+        <li><button type="button" id="settingsRefreshBtn" class="settings-link">Refresh shared context</button></li>
+        <li><button type="button" id="signOutBtn" class="settings-link hidden">Sign out</button></li>
+        <li class="settings-toggle-row">
+          <label for="triggerToggle" class="settings-link settings-toggle-label">
+            Show in-page evaluation trigger
+            <span class="prop-tag" title="Proposal — not yet a confirmed requirement">[Proposal]</span>
+          </label>
+          <input type="checkbox" id="triggerToggle" checked>
+        </li>
+      </ul>
+      <p class="settings-note">
+        Role, configuration, and evaluation truth live on the backend.
+        AI provider keys are server-side; this extension stores none.
+        <span class="mono" id="extVersion">v1.0.0</span>
+      </p>
+    </section>
+
+    <!-- 4. Main body ---------------------------------------------------- -->
+    <main class="popup-body">
+
+      <!-- 4.1 Active role card -->
+      <section id="roleCard" class="role-card" aria-label="Global active role">
+        <div class="role-card-head">
+          <span class="role-label">Global active role</span>
+          <span id="roleStatus" class="role-chip hidden">Active</span>
+        </div>
+
+        <p id="roleLoading" class="role-loading">Loading active role...</p>
+
+        <div id="roleLoaded" class="role-loaded hidden">
+          <p id="roleTitle" class="role-title">&mdash;</p>
+          <p class="role-meta">
+            <span id="roleConfig" class="mono role-config">Configuration unavailable.</span>
+            <span id="roleSynced" class="role-synced"></span>
+          </p>
+        </div>
+
+        <p id="roleEmpty" class="role-empty hidden">No active role is selected. Create or activate a role in the web app.</p>
+
+        <div class="role-actions">
+          <button type="button" id="refreshRoleBtn" class="btn btn-ghost">Refresh shared context</button>
+          <button type="button" id="manageRoleBtn" class="btn btn-ghost">Manage role in web app</button>
+        </div>
+      </section>
+
+      <!-- 4.2 Context strip -->
+      <div class="context-strip" aria-label="Current page context">
+        <div class="ctx-item">
+          <span class="ctx-key">Platform</span>
+          <span id="ctxPlatform" class="ctx-val">Detecting&hellip;</span>
+        </div>
+        <div class="ctx-item">
+          <span class="ctx-key">Page</span>
+          <span id="ctxPage" class="ctx-val">Detecting&hellip;</span>
+        </div>
+        <div class="ctx-item">
+          <span class="ctx-key">Readiness</span>
+          <span id="ctxReadiness" class="ctx-val">Detecting&hellip;</span>
+        </div>
+      </div>
+
+      <!-- 4.3 Primary actions -->
+      <div class="action-bar" role="group" aria-label="Actions">
+        <button type="button" id="primaryBtn" class="btn btn-primary" aria-busy="false" disabled>
+          <span id="primaryLabel">Evaluate visible candidates</span>
+        </button>
+        <p id="primaryReason" class="reason hidden" aria-live="polite"></p>
+        <div class="secondary-actions">
+          <button type="button" id="refreshBtn" class="btn btn-ghost">Refresh shared context</button>
+          <button type="button" id="openWebBtn" class="btn btn-ghost">Open web app</button>
+        </div>
+      </div>
+
+      <!-- 4.4 Status alert (async results, polite) -->
+      <div id="statusAlert" class="alert hidden" role="status" aria-live="polite" aria-atomic="true">Loading shared context...</div>
+
+      <!-- 4.5 Results summary -->
+      <section id="resultsPanel" class="results-panel hidden" aria-label="Evaluation results" aria-live="polite">
+        <div class="results-head">
+          <h2 class="results-title">Evaluation results</h2>
+          <span id="resultsCount" class="results-count"></span>
+        </div>
+        <p id="resultsContext" class="results-context mono"></p>
+        <ul id="resultsList" class="results-list"></ul>
+        <p class="results-foot">
+          This result was not recalculated.
+          <span class="conf-note">Confidence (High / Medium / Low / Unknown) <span class="prop-tag">[Proposal]</span></span>
+        </p>
+      </section>
+    </main>
+
+    <!-- 5. Footer -------------------------------------------------------- -->
+    <footer class="app-footer">
+      <span class="footer-note">The recruiter makes the final decision.</span>
+      <span id="footerMode" class="footer-mode mono" title="API mode">mock</span>
+    </footer>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

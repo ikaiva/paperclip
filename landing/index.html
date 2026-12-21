@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Evaluate candidates against role requirements, understand the evidence behind every assessment and make more informed hiring decisions with Paperclip." />
+  <meta name="theme-color" content="#202A29" />
+  <title>Paperclip — Hiring-Decision Intelligence</title>
+
+  <!-- Open Graph / Twitter. og:image and canonical are intentionally omitted:
+       they require an absolute production URL and the domain is not yet
+       confirmed (do not invent it). Add both when the domain exists. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Paperclip" />
+  <meta property="og:title" content="Paperclip — Hiring-Decision Intelligence" />
+  <meta property="og:description" content="Evaluate candidates against role requirements, understand the evidence behind every assessment and make more informed hiring decisions with Paperclip." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Paperclip — Hiring-Decision Intelligence" />
+  <meta name="twitter:description" content="Evaluate candidates against role requirements, understand the evidence behind every assessment and make more informed hiring decisions with Paperclip." />
+
+  <link rel="icon" type="image/svg+xml" href="assets/logomark-current.svg" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Marks JS availability so reveal animations only hide content when JS
+       can show it again (no-JS visitors see everything immediately). -->
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ======================================================= 01 NAVIGATION -->
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Paperclip — home">
+        <img class="mark" src="assets/logomark-current.svg" alt="" />
+        <img class="word" src="assets/wordmark-dark.svg" alt="paperclip" />
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#how">How it works</a>
+        <a href="#why">Why Paperclip</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="#waitlist">Join the waitlist</a>
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-expanded="false"
+          aria-controls="navMenu"
+        >
+          Menu
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile disclosure menu -->
+    <nav class="nav-menu" id="navMenu" aria-label="Primary mobile" hidden>
+      <a href="#how">How it works</a>
+      <a href="#why">Why Paperclip</a>
+      <a href="#faq">FAQ</a>
+      <a href="#waitlist">Join the waitlist</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ============================================================ 02 HERO -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="wrap hero-grid">
+        <div class="hero-copy" data-reveal>
+          <p class="eyebrow">HIRING-DECISION INTELLIGENCE</p>
+          <h1 id="heroTitle">Find the candidates worth your next interview.</h1>
+          <p class="lede">
+            Paperclip evaluates candidate evidence against your role requirements,
+            explains why candidates fit, and surfaces claims worth examining.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#waitlist">Join the waitlist</a>
+            <a class="btn btn-ghost btn-lg" href="#how">See how it works&nbsp;↓</a>
+          </div>
+          <p class="hero-micro mono">
+            Built around evidence. Final decisions stay yours.
+          </p>
+        </div>
+
+        <!-- Product visual: candidate evaluation interface (illustrative) -->
+        <div class="hero-visual" data-reveal>
+          <figure class="mock" aria-labelledby="heroMockCaption">
+            <figcaption class="mock-head" id="heroMockCaption">
+              <span class="mock-dots" aria-hidden="true"></span>
+              <span class="mono">paperclip — evaluation</span>
+              <span class="mock-tag mono">SAMPLE DATA</span>
+            </figcaption>
+            <div class="mock-body">
+              <div class="mock-role">
+                <div>
+                  <span class="mock-label mono">ACTIVE ROLE</span>
+                  <strong>Senior Backend Engineer</strong>
+                </div>
+                <span class="mock-pin mono">Configuration v3 · Published</span>
+              </div>
+
+              <ul class="eval-list">
+                <li class="eval-row">
+                  <span class="cand-id mono">#204</span>
+                  <span class="v-chip v-strong">✓ Strong Match</span>
+                  <span class="cov" aria-hidden="true"><span class="cov-fill" style="width:100%"></span></span>
+                  <span class="cov-num mono">6/6</span>
+                  <span class="eval-note">All mandatory requirements supported</span>
+                </li>
+                <li class="eval-row eval-row--hl">
+                  <span class="cand-id mono">#212</span>
+                  <span class="v-chip v-match">✓ Match</span>
+                  <span class="cov" aria-hidden="true"><span class="cov-fill" style="width:83%"></span></span>
+                  <span class="cov-num mono">5/6</span>
+                  <span class="eval-note">Understated resume — the evidence supports the role</span>
+                </li>
+                <li class="eval-row">
+                  <span class="cand-id mono">#217</span>
+                  <span class="v-chip v-partial">~ Partial Match</span>
+                  <span class="cov" aria-hidden="true"><span class="cov-fill" style="width:50%"></span></span>
+                  <span class="cov-num mono">3/6</span>
+                  <span class="eval-note">System-design evidence is thin</span>
+                </li>
+                <li class="eval-row">
+                  <span class="cand-id mono">#219</span>
+                  <span class="v-chip v-insuff">? Insufficient Evidence</span>
+                  <span class="cov" aria-hidden="true"><span class="cov-fill cov-fill--none" style="width:14%"></span></span>
+                  <span class="cov-num mono">—</span>
+                  <span class="eval-note">Missing evidence: employment dates not provided</span>
+                </li>
+                <li class="eval-row">
+                  <span class="cand-id mono">#224</span>
+                  <span class="v-chip v-notrec">✗ Not Recommended</span>
+                  <span class="cov" aria-hidden="true"><span class="cov-fill cov-fill--none" style="width:8%"></span></span>
+                  <span class="cov-num mono">0/6</span>
+                  <span class="eval-note eval-note--knockout">Mandatory knockout unmet: 8 years Java</span>
+                </li>
+              </ul>
+
+              <p class="mock-foot mono">
+                Pinned to Configuration v3 · Missing evidence is not a confirmed absence
+              </p>
+            </div>
+          </figure>
+          <p class="mock-caption mono">Illustrative interface · sample data — not an actual hiring outcome</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== 03 PROBLEM -->
+    <section class="section" id="problem" aria-labelledby="problemTitle">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>THE PROBLEM WITH MODERN HIRING</p>
+        <h2 id="problemTitle" data-reveal>When every resume looks impressive, knowing who actually is becomes harder.</h2>
+        <p class="section-lede" data-reveal>
+          A polished resume is easy to produce. Demonstrating the experience behind it is harder.
+        </p>
+        <p class="section-lede" data-reveal>
+          Recruiters face an increasingly difficult task: distinguishing genuine capability from
+          convincing presentation, often with hundreds of applications competing for their attention.
+        </p>
+
+        <ol class="problem-list">
+          <li class="problem-item" data-reveal>
+            <span class="problem-num mono" aria-hidden="true">01</span>
+            <div>
+              <h3>Applications are easy to polish.</h3>
+              <p>AI-assisted resumes make it easier to present experience in exactly the language recruiters expect. Matching keywords no longer tells the whole story.</p>
+            </div>
+          </li>
+          <li class="problem-item" data-reveal>
+            <span class="problem-num mono" aria-hidden="true">02</span>
+            <div>
+              <h3>Screening leaves too much to interpretation.</h3>
+              <p>When time is limited, recruiters rely on quick scans, keyword matches and assumptions. Relevant experience can be overlooked, while impressive wording can receive too much attention.</p>
+            </div>
+          </li>
+          <li class="problem-item" data-reveal>
+            <span class="problem-num mono" aria-hidden="true">03</span>
+            <div>
+              <h3>Verification happens too late.</h3>
+              <p>Questions about whether a candidate can actually substantiate their experience often emerge during interviews, after valuable time and resources have already been committed.</p>
+            </div>
+          </li>
+        </ol>
+
+        <p class="pull-quote" data-reveal>
+          The problem isn't a lack of applicants. It's a lack of reliable signals about who deserves attention.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================================================ 04 PRODUCT INTRODUCTION -->
+    <section class="section section-alt" id="product" aria-labelledby="productTitle">
+      <div class="wrap split">
+        <div class="split-copy" data-reveal>
+          <p class="eyebrow">MEET PAPERCLIP</p>
+          <h2 id="productTitle">Look beyond what candidates say. Understand what their evidence supports.</h2>
+          <p class="section-lede">
+            Paperclip evaluates candidates against a clearly defined role, rather than relying on
+            generic profile summaries or keyword similarity.
+          </p>
+          <p class="section-lede">
+            It examines the evidence available, identifies gaps, checks claims against supporting
+            experience and helps recruiters understand why one candidate may be a stronger match than another.
+          </p>
+          <p class="emphasis">
+            Not another resume summariser. A more structured way to make screening decisions.
+          </p>
+        </div>
+
+        <!-- Visual: evidence checked against a defined role -->
+        <div class="split-visual" data-reveal>
+          <figure class="mock" aria-label="Sample product interface: evidence evaluated against a role">
+            <figcaption class="mock-head">
+              <span class="mock-dots" aria-hidden="true"></span>
+              <span class="mono">paperclip — evidence vs. role</span>
+              <span class="mock-tag mono">SAMPLE DATA</span>
+            </figcaption>
+            <div class="mock-body">
+              <div class="ev-head">
+                <span class="mock-label mono">REQUIREMENT</span>
+                <span class="mock-label mono">EVIDENCE</span>
+                <span class="mock-label mono">STATE</span>
+              </div>
+              <div class="ev-row">
+                <span>8 years backend Java</span>
+                <span class="ev-src">Work history · 2 roles</span>
+                <span class="ev-state ev-ok">✓ Supported</span>
+              </div>
+              <div class="ev-row">
+                <span>Payments migration</span>
+                <span class="ev-src">Project: ledger rewrite, 2023</span>
+                <span class="ev-state ev-ok">✓ Supported</span>
+              </div>
+              <div class="ev-row">
+                <span>Kubernetes in production</span>
+                <span class="ev-src">Mentioned, no detail</span>
+                <span class="ev-state ev-partial">~ Partially supported</span>
+              </div>
+              <div class="ev-row">
+                <span>On-call ownership</span>
+                <span class="ev-src">Not present in application</span>
+                <span class="ev-state ev-missing">– Missing evidence</span>
+              </div>
+              <p class="mock-foot mono">Missing evidence stays missing — it is not recorded as a failed capability</p>
+            </div>
+          </figure>
+          <p class="mock-caption mono">Illustrative interface · sample data</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================== 05 HOW IT WORKS -->
+    <section class="section" id="how" aria-labelledby="howTitle">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>FROM APPLICATION TO INFORMED DECISION</p>
+        <h2 id="howTitle" data-reveal>Three stages. A clearer picture of every candidate.</h2>
+
+        <!-- Stage 01 -->
+        <div class="stage" data-reveal>
+          <div class="stage-copy">
+            <span class="stage-num mono">STAGE 01</span>
+            <h3>Define what the role actually requires.</h3>
+            <p>Establish the requirements that matter before evaluating candidates.</p>
+            <p>Set mandatory and preferred criteria, define knockouts and configure how each requirement contributes to the assessment.</p>
+            <p>Every candidate is evaluated against the same published, versioned role configuration.</p>
+          </div>
+          <div class="stage-visual">
+            <figure class="mock" aria-label="Sample product interface: role definition">
+              <figcaption class="mock-head">
+                <span class="mock-dots" aria-hidden="true"></span>
+                <span class="mono">paperclip — role configuration</span>
+                <span class="mock-tag mono">SAMPLE DATA</span>
+              </figcaption>
+              <div class="mock-body">
+                <div class="mock-role">
+                  <div>
+                    <span class="mock-label mono">ROLE</span>
+                    <strong>Senior Backend Engineer</strong>
+                  </div>
+                  <span class="mock-pin mono">Configuration v3 · Published</span>
+                </div>
+                <p class="req-group mock-label mono">MANDATORY</p>
+                <ul class="req-list">
+                  <li><span>8+ years backend Java</span><span class="req-flag req-flag--ko mono">KNOCKOUT</span></li>
+                  <li><span>Systems design for high-throughput services</span><span class="req-flag mono">REQUIRED</span></li>
+                </ul>
+                <p class="req-group mock-label mono">PREFERRED</p>
+                <ul class="req-list">
+                  <li><span>Kubernetes in production</span><span class="req-flag mono">PREFERRED</span></li>
+                  <li><span>Payments or fintech domain</span><span class="req-flag mono">PREFERRED</span></li>
+                </ul>
+                <p class="mock-foot mono">Published versions are immutable · changes create a new version</p>
+              </div>
+            </figure>
+            <p class="mock-caption mono">Illustrative interface · sample data</p>
+          </div>
+        </div>
+
+        <!-- Stage 02 -->
+        <div class="stage stage--reverse" data-reveal>
+          <div class="stage-copy">
+            <span class="stage-num mono">STAGE 02</span>
+            <h3>Evaluate evidence. Not just presentation.</h3>
+            <p>Paperclip examines candidate information against the requirements of the role.</p>
+            <p>It identifies relevant experience, assesses how well the available evidence supports each requirement and distinguishes between:</p>
+            <ul class="plain-list">
+              <li>Supported evidence.</li>
+              <li>Partially supported evidence.</li>
+              <li>Missing or insufficient evidence.</li>
+            </ul>
+            <p>Every assessment comes with an explanation that recruiters can understand and review.</p>
+            <p>A missing signal is not automatically a negative one.</p>
+          </div>
+          <div class="stage-visual">
+            <figure class="mock" aria-label="Sample product interface: evidence breakdown for one candidate">
+              <figcaption class="mock-head">
+                <span class="mock-dots" aria-hidden="true"></span>
+                <span class="mono">paperclip — evidence breakdown</span>
+                <span class="mock-tag mono">SAMPLE DATA</span>
+              </figcaption>
+              <div class="mock-body">
+                <div class="mock-role">
+                  <div>
+                    <span class="mock-label mono">CANDIDATE</span>
+                    <strong>#212 · against Configuration v3</strong>
+                  </div>
+                  <span class="v-chip v-match">✓ Match</span>
+                </div>
+                <div class="cov-block">
+                  <div class="cov-line"><span>Requirement coverage</span><span class="mono">5 of 6</span></div>
+                  <span class="cov" aria-hidden="true"><span class="cov-fill" style="width:83%"></span></span>
+                </div>
+                <div class="ev-row ev-row--stack">
+                  <span>Supported — ledger rewrite delivered end to end</span>
+                  <span class="ev-state ev-ok">✓ Supported</span>
+                </div>
+                <div class="ev-row ev-row--stack">
+                  <span>Partially supported — Kubernetes mentioned without production detail</span>
+                  <span class="ev-state ev-partial">~ Partial</span>
+                </div>
+                <div class="ev-row ev-row--stack">
+                  <span>Missing — no on-call history in the application</span>
+                  <span class="ev-state ev-missing">– Missing</span>
+                </div>
+                <p class="mock-foot mono">Explanation attached to every assessment · no unexplained score</p>
+              </div>
+            </figure>
+            <p class="mock-caption mono">Illustrative interface · sample data</p>
+          </div>
+        </div>
+
+        <!-- Stage 03 -->
+        <div class="stage" data-reveal>
+          <div class="stage-copy">
+            <span class="stage-num mono">STAGE 03</span>
+            <h3>Examine claims before committing interview time.</h3>
+            <p>A resume can describe experience. Supporting evidence can provide context.</p>
+            <p>Paperclip examines candidate claims against the projects, responsibilities and work history available to it.</p>
+            <p>Its planned AI first-round interview capability adds another opportunity to examine role-relevant knowledge through structured questions.</p>
+            <p>Recruiters receive more context before deciding whom to interview.</p>
+          </div>
+          <div class="stage-visual">
+            <figure class="mock" aria-label="Sample product interface: claim examined against supporting evidence">
+              <figcaption class="mock-head">
+                <span class="mock-dots" aria-hidden="true"></span>
+                <span class="mono">paperclip — claim review</span>
+                <span class="mock-tag mono">SAMPLE DATA</span>
+              </figcaption>
+              <div class="mock-body">
+                <p class="mock-label mono">CANDIDATE CLAIM</p>
+                <p class="claim-text">"Led the migration of the payments platform."</p>
+                <ul class="claim-checks">
+                  <li><span class="ev-state ev-ok">✓</span> Work history lists payments platform, 2022–2024</li>
+                  <li><span class="ev-state ev-ok">✓</span> Project ledger mentions ledger rewrite</li>
+                  <li><span class="ev-state ev-partial">~</span> Team size and personal scope not stated</li>
+                </ul>
+                <p class="planned-flag mono">AI first-round interview — planned capability, not yet available</p>
+                <p class="mock-foot mono">Reviewed by the recruiter before any interview is scheduled</p>
+              </div>
+            </figure>
+            <p class="mock-caption mono">Illustrative interface · sample data</p>
+          </div>
+        </div>
+
+        <p class="pull-quote" data-reveal>
+          Paperclip helps narrow the gap between what a candidate presents and what a recruiter has reason to believe.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================================================= 06 DIFFERENTIATION -->
+    <section class="section section-alt" id="why" aria-labelledby="whyTitle">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>MORE THAN A MATCH SCORE</p>
+        <h2 id="whyTitle" data-reveal>A recommendation should come with a reason.</h2>
+        <p class="section-lede" data-reveal>A number without context is another thing for a recruiter to interpret.</p>
+        <p class="section-lede" data-reveal>
+          Paperclip is designed to make its evaluation understandable, reviewable and connected
+          to the underlying evidence.
+        </p>
+
+        <div class="why-grid">
+          <!-- Editorial feature list -->
+          <ol class="feature-list" data-reveal>
+            <li>
+              <span class="feature-num mono">01</span>
+              <div>
+                <h3>Role-specific evaluation.</h3>
+                <p>Candidates are assessed against the requirements of the actual vacancy, not an abstract definition of an ideal employee.</p>
+              </div>
+            </li>
+            <li>
+              <span class="feature-num mono">02</span>
+              <div>
+                <h3>Evidence-backed reasoning.</h3>
+                <p>Understand which requirements are supported, where evidence is partial and what remains unknown.</p>
+              </div>
+            </li>
+            <li>
+              <span class="feature-num mono">03</span>
+              <div>
+                <h3>Consistent assessment.</h3>
+                <p>Published role configurations provide a consistent evaluation framework across candidates.</p>
+              </div>
+            </li>
+            <li>
+              <span class="feature-num mono">04</span>
+              <div>
+                <h3>Traceable results.</h3>
+                <p>Each evaluation remains tied to the configuration used when it was performed. Changes to the role do not silently rewrite earlier results.</p>
+              </div>
+            </li>
+            <li>
+              <span class="feature-num mono">05</span>
+              <div>
+                <h3>Human accountability.</h3>
+                <p>Paperclip assists the evaluation process. Recruiters retain control over whom they contact, interview and hire.</p>
+              </div>
+            </li>
+          </ol>
+
+          <!-- Interface fragment: traceability -->
+          <div class="why-fragment" data-reveal>
+            <figure class="mock" aria-label="Sample product interface: result traceability to a configuration version">
+              <figcaption class="mock-head">
+                <span class="mock-dots" aria-hidden="true"></span>
+                <span class="mono">paperclip — result history</span>
+                <span class="mock-tag mono">SAMPLE DATA</span>
+              </figcaption>
+              <div class="mock-body">
+                <div class="trace-row">
+                  <div>
+                    <strong>Result · #212</strong>
+                    <span class="mono trace-meta">Evaluated against Configuration v2</span>
+                  </div>
+                  <span class="v-chip v-match">✓ Match</span>
+                </div>
+                <div class="trace-row">
+                  <div>
+                    <strong>Configuration v3 published</strong>
+                    <span class="mono trace-meta">New evaluations use v3</span>
+                  </div>
+                  <span class="mock-pin mono">v3</span>
+                </div>
+                <div class="trace-row trace-row--muted">
+                  <div>
+                    <strong>Earlier result unchanged</strong>
+                    <span class="mono trace-meta">History is never silently recalculated</span>
+                  </div>
+                  <span class="ev-state ev-ok">✓ Pinned</span>
+                </div>
+                <p class="mock-foot mono">Every result records the configuration version it ran against</p>
+              </div>
+            </figure>
+            <p class="mock-caption mono">Illustrative interface · sample data</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================== 07 HUMAN STORY -->
+    <section class="section story" id="story" aria-labelledby="storyTitle">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>WHY THIS MATTERS</p>
+        <h2 id="storyTitle" data-reveal>Somewhere in that pile is someone you haven't found yet.</h2>
+        <p class="section-lede" data-reveal>Consider a role with hundreds of applicants.</p>
+        <p class="section-lede" data-reveal>
+          At the top are polished resumes, carefully written summaries and familiar industry language.
+        </p>
+        <p class="section-lede" data-reveal>
+          Further down is a candidate whose experience genuinely matches the role, but whose resume
+          doesn't communicate it particularly well.
+        </p>
+
+        <!-- Conceptual visual: a large pool, one overlooked candidate -->
+        <div class="pool" data-reveal role="img"
+             aria-label="Conceptual illustration: a large pool of similar-looking applications, with candidate number 212 highlighted as an overlooked application whose evidence deserves attention.">
+          <span class="pool-tile pool-tile--polished"></span><span class="pool-tile"></span><span class="pool-tile pool-tile--polished"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile pool-tile--polished"></span><span class="pool-tile"></span><span class="pool-tile"></span>
+          <span class="pool-tile"></span><span class="pool-tile pool-tile--polished"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile pool-tile--polished"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile"></span>
+          <span class="pool-tile pool-tile--polished"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile pool-tile--found"><b class="mono">#212</b></span><span class="pool-tile"></span><span class="pool-tile pool-tile--polished"></span>
+          <span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile pool-tile--polished"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile pool-tile--polished"></span><span class="pool-tile"></span>
+          <span class="pool-tile"></span><span class="pool-tile pool-tile--polished"></span><span class="pool-tile"></span><span class="pool-tile pool-tile--polished"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile pool-tile--polished"></span>
+          <span class="pool-tile pool-tile--polished"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile pool-tile--polished"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile"></span>
+        </div>
+        <p class="mock-caption mono pool-caption">Conceptual illustration — every tile is an application, not a statistic</p>
+
+        <p class="section-lede" data-reveal>
+          They aren't necessarily the loudest applicant. They may not have the most impressive presentation.
+        </p>
+        <p class="section-lede" data-reveal>But their work might be exactly what the team needs.</p>
+        <p class="section-lede" data-reveal>
+          Paperclip is designed to help recruiters look beyond presentation and give relevant
+          evidence the attention it deserves.
+        </p>
+
+        <p class="pull-quote" data-reveal>
+          Every honest candidate deserves to be found. Every recruiter deserves to know why they chose the right person.
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================== 08 TRUST -->
+    <section class="section section-alt" id="trust" aria-labelledby="trustTitle">
+      <div class="wrap">
+        <!-- Certainty strip: structural guarantees of the evaluation model.
+             Owner-requested addition (V2 brief §"certainty"). Every number is
+             an invariant of MASTER_SPEC, not a performance statistic. -->
+        <div class="certainty" data-reveal>
+          <div class="certainty-head">
+            <p class="eyebrow">CERTAINTY BY DESIGN</p>
+            <p class="certainty-note">
+              Structural guarantees of how Paperclip evaluates — not performance statistics.
+            </p>
+          </div>
+          <dl class="certainty-grid">
+            <div class="certainty-item">
+              <dt class="certainty-num">100%</dt>
+              <dd>of results pinned to the configuration version they were evaluated against</dd>
+            </div>
+            <div class="certainty-item">
+              <dt class="certainty-num">0</dt>
+              <dd>scores, verdicts or evidence fabricated when an evaluation fails</dd>
+            </div>
+            <div class="certainty-item">
+              <dt class="certainty-num">5</dt>
+              <dd>defined verdict outcomes — Strong Match, Match, Partial Match, Not Recommended, Insufficient Evidence</dd>
+            </div>
+            <div class="certainty-item">
+              <dt class="certainty-num">0</dt>
+              <dd>automated rejections — every hiring decision stays with the recruiter</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="trust-body">
+          <div class="trust-intro" data-reveal>
+            <p class="eyebrow">BUILT AROUND ACCOUNTABLE DECISIONS</p>
+            <h2 id="trustTitle">AI can assist the assessment. It shouldn't own the decision.</h2>
+            <p class="section-lede">
+              Hiring affects people's livelihoods. The tools supporting it should be transparent
+              about what they know, what they don't know and where human judgement remains essential.
+            </p>
+          </div>
+
+          <ol class="trust-list" data-reveal>
+            <li>
+              <h3>No unexplained scores.</h3>
+              <p>Every assessment should have understandable reasoning connected to the relevant evidence.</p>
+            </li>
+            <li>
+              <h3>No fabricated certainty.</h3>
+              <p>Missing information remains missing. The absence of evidence is not presented as proof that a candidate lacks a capability.</p>
+            </li>
+            <li>
+              <h3>No hidden mandatory failures.</h3>
+              <p>A strong overall score must not conceal an unmet mandatory requirement.</p>
+            </li>
+            <li>
+              <h3>No silent changes to previous assessments.</h3>
+              <p>Results remain associated with the configuration against which they were evaluated.</p>
+            </li>
+            <li>
+              <h3>The recruiter remains responsible.</h3>
+              <p>Paperclip provides structured decision support. The final hiring decision belongs to the human recruiter.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ 09 WORKFLOW INTEGRATION -->
+    <section class="section" id="workflow" aria-labelledby="workflowTitle">
+      <div class="wrap split">
+        <div class="split-copy" data-reveal>
+          <p class="eyebrow">LESS CONTEXT SWITCHING. MORE MEANINGFUL REVIEW.</p>
+          <h2 id="workflowTitle">Hiring intelligence, closer to where recruiting happens.</h2>
+          <p class="section-lede">
+            Paperclip is designed to work within the recruiter's existing candidate-review workflow,
+            beginning with Naukri.
+          </p>
+          <p class="section-lede">
+            Evaluate candidates in context, understand their fit against an active role and use a
+            connected workspace to manage role requirements and review results.
+          </p>
+          <p class="emphasis">
+            The goal isn't to introduce another complicated hiring system.
+            It's to make an important part of the existing process more informed.
+          </p>
+        </div>
+
+        <!-- Visual: evaluation in platform context + connected workspace -->
+        <div class="split-visual" data-reveal>
+          <figure class="mock" aria-label="Sample product interface: evaluation inside the candidate-review workflow, with Naukri as the initial integration">
+            <figcaption class="mock-head">
+              <span class="mock-dots" aria-hidden="true"></span>
+              <span class="mono">paperclip — in context</span>
+              <span class="mock-tag mono">SAMPLE DATA</span>
+            </figcaption>
+            <div class="mock-body wf-body">
+              <div class="wf-panel">
+                <span class="mock-label mono">RECRUITING PLATFORM · NAUKRI (INITIAL INTEGRATION)</span>
+                <div class="wf-cand">
+                  <span class="wf-avatar" aria-hidden="true"></span>
+                  <div>
+                    <strong>Candidate #212</strong>
+                    <span class="mono wf-meta">Application · Senior Backend Engineer</span>
+                  </div>
+                  <span class="v-chip v-match">✓ Match</span>
+                </div>
+                <div class="wf-cand wf-cand--dim">
+                  <span class="wf-avatar" aria-hidden="true"></span>
+                  <div>
+                    <strong>Candidate #217</strong>
+                    <span class="mono wf-meta">Application · Senior Backend Engineer</span>
+                  </div>
+                  <span class="v-chip v-partial">~ Partial Match</span>
+                </div>
+              </div>
+              <div class="wf-arrow mono" aria-hidden="true">→</div>
+              <div class="wf-panel">
+                <span class="mock-label mono">CONNECTED WORKSPACE</span>
+                <div class="wf-line"><span>Active role</span><strong>Senior Backend Engineer</strong></div>
+                <div class="wf-line"><span>Configuration</span><strong class="mono">v3 · Published</strong></div>
+                <div class="wf-line"><span>Results reviewed</span><strong class="mono">Pinned to v3</strong></div>
+                <p class="mock-foot mono">Role requirements and results in one place</p>
+              </div>
+            </div>
+          </figure>
+          <p class="mock-caption mono">Illustrative interface · sample data — Naukri is the initial integration, not a live connection today</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= 10 FINAL CTA -->
+    <section class="cta-band" id="waitlist" aria-labelledby="ctaTitle">
+      <div class="wrap cta-inner" data-reveal>
+        <p class="eyebrow eyebrow-on-dark">A BETTER WAY TO SCREEN CANDIDATES IS COMING.</p>
+        <h2 id="ctaTitle">Make your next hiring decision with more than a resume.</h2>
+        <p class="cta-lede">
+          Join the Paperclip waitlist to hear when we're ready.<br />
+          Be among the first to experience a more structured, evidence-led approach to candidate evaluation.
+        </p>
+
+        <form class="waitlist-form" id="waitlistForm" novalidate>
+          <div class="field-row">
+            <label class="sr-only" for="waitlistEmail">Work email address</label>
+            <input
+              type="email"
+              id="waitlistEmail"
+              name="email"
+              placeholder="Enter your work email address"
+              autocomplete="email"
+              required
+              aria-describedby="waitlistStatus waitlistNote"
+            />
+            <button type="submit" class="btn btn-invert btn-lg" id="waitlistSubmit">
+              Join the waitlist
+            </button>
+          </div>
+          <p class="form-status" id="waitlistStatus" role="status" aria-live="polite"></p>
+          <p class="form-note" id="waitlistNote">One launch update. No spam.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============================================================= 11 FAQ -->
+    <section class="section" id="faq" aria-labelledby="faqTitle">
+      <div class="wrap faq-wrap">
+        <p class="eyebrow" data-reveal>FREQUENTLY ASKED QUESTIONS</p>
+        <h2 id="faqTitle" data-reveal>Questions, answered plainly.</h2>
+
+        <div class="faq-list" data-reveal>
+          <div class="faq-item">
+            <h3 class="faq-q">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faqA1" id="faqQ1">
+                <span>What is Paperclip?</span><span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faqA1" role="region" aria-labelledby="faqQ1" hidden>
+              <p>Paperclip is a hiring-decision intelligence platform that helps recruiters evaluate candidates against defined role requirements, understand the evidence behind assessments and examine whether candidate claims are supported.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-q">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faqA2" id="faqQ2">
+                <span>Who is Paperclip built for?</span><span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faqA2" role="region" aria-labelledby="faqQ2" hidden>
+              <p>Paperclip is designed for recruiters and talent acquisition teams, particularly those handling high application volumes and needing a more structured way to evaluate candidates.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-q">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faqA3" id="faqQ3">
+                <span>How does Paperclip evaluate candidates?</span><span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faqA3" role="region" aria-labelledby="faqQ3" hidden>
+              <p>Candidates are assessed against a published role configuration containing mandatory and preferred requirements, evaluation criteria and associated weights.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-q">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faqA4" id="faqQ4">
+                <span>Does Paperclip automatically reject candidates?</span><span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faqA4" role="region" aria-labelledby="faqQ4" hidden>
+              <p>No. Paperclip provides evaluation results and supporting reasoning. Recruiters retain responsibility for hiring decisions.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-q">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faqA5" id="faqQ5">
+                <span>What happens when a candidate doesn't provide enough evidence?</span><span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faqA5" role="region" aria-labelledby="faqQ5" hidden>
+              <p>Insufficient evidence is identified as such. Paperclip does not automatically interpret missing information as proof of a missing capability.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-q">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faqA6" id="faqQ6">
+                <span>How does Paperclip address AI-generated resumes?</span><span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faqA6" role="region" aria-labelledby="faqQ6" hidden>
+              <p>Paperclip looks beyond presentation and examines whether the experience and claims described in candidate information are supported by the available evidence. Its planned structured AI interview capability adds another way to examine role-relevant knowledge.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-q">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faqA7" id="faqQ7">
+                <span>Does Paperclip support Naukri?</span><span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faqA7" role="region" aria-labelledby="faqQ7" hidden>
+              <p>Paperclip is being developed with Naukri as its initial recruitment-platform integration.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-q">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faqA8" id="faqQ8">
+                <span>Is Paperclip available yet?</span><span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faqA8" role="region" aria-labelledby="faqQ8" hidden>
+              <p>Paperclip is preparing for launch. Join the waitlist to receive an update when early access becomes available.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================= 12 FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <img class="word" src="assets/wordmark-dark.svg" alt="paperclip" height="18" />
+        <p class="footer-desc">Hiring-decision intelligence.</p>
+        <p class="footer-tag mono">Ranked. Explained. Verified.</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#how">How it works</a>
+        <a href="#why">Why Paperclip</a>
+        <a href="#faq">FAQ</a>
+        <a href="#waitlist">Join the waitlist</a>
+      </nav>
+
+      <div class="footer-close">
+        <p>Every honest candidate deserves to be found. Every recruiter deserves to know why.</p>
+        <p class="footer-copy">© <span id="year">2026</span> Paperclip. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

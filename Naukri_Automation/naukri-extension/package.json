@@ -1,0 +1,10 @@
+{
+  "name": "paperclip",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Paperclip Chrome MV3 extension (UI). Dev auto-reload via npm run dev.",
+  "scripts": {
+    "dev": "node dev-server.cjs"
+  },
+  "license": "UNLICENSED"
+}

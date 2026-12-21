@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Paperclip — Extension UX Simulator (Fictional Data)</title>
+  <link rel="stylesheet" href="assets/colors.css" />
+  <link rel="stylesheet" href="assets/typography.css" />
+  <link rel="stylesheet" href="assets/fonts.css" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div class="sim-root">
+    <header class="sim-top">
+      <div class="sim-brand">
+        <img src="assets/logomark-current.svg" alt="" aria-hidden="true" />
+        <img src="assets/wordmark-dark.svg" alt="paperclip" />
+        <div class="sim-title">
+          <strong>Extension UX Simulator</strong>
+          <span>Isolated design artifact · fictional data only · no production services</span>
+        </div>
+      </div>
+      <div class="scenario-controls" aria-label="Scenario controls">
+        <label>Auth
+          <select id="scenarioAuth">
+            <option>Authenticated</option>
+            <option>Expired</option>
+            <option>Unauthenticated</option>
+            <option>Unavailable</option>
+          </select>
+        </label>
+        <label>Active role
+          <select id="scenarioRole">
+            <option value="backend">Backend Engineer · Active · v3</option>
+            <option value="unpublished">Backend Engineer · Active · no published config</option>
+            <option value="switched">Role switched elsewhere</option>
+            <option value="none">No active role</option>
+            <option value="archived">Archived role only</option>
+          </select>
+        </label>
+        <label>Page
+          <select id="scenarioPage">
+            <option value="naukri-search">Naukri search results</option>
+            <option value="naukri-profile">Naukri profile</option>
+            <option value="linkedin">LinkedIn Recruiter profile</option>
+            <option value="unsupported">Unsupported page</option>
+          </select>
+        </label>
+        <label>Result
+          <select id="scenarioResult">
+            <option value="completed">Completed</option>
+            <option value="loading">Loading</option>
+            <option value="incomplete">Incomplete evidence</option>
+            <option value="provider">Provider unavailable</option>
+            <option value="failed">Evaluation failed</option>
+            <option value="knockout">Knockout triggered</option>
+            <option value="duplicate">Duplicate protected</option>
+          </select>
+        </label>
+        <label class="check-label"><input type="checkbox" id="scenarioDraft" /> Unpublished config draft</label>
+        <button class="btn ghost" id="resetScenarios" data-action="reset" type="button">Reset</button>
+      </div>
+    </header>
+
+    <div class="sim-layout">
+      <section class="browser-stage" aria-label="Recruitment platform simulator">
+        <div class="browser-bar">
+          <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
+          <span class="browser-url" id="browserUrl">https://www.naukri.com/recruiter/search</span>
+          <span class="browser-chip" id="platformChip">Naukri</span>
+        </div>
+        <div class="page-stage" id="pageStage"></div>
+      </section>
+
+      <aside class="popup-stage" aria-label="Paperclip popup simulator">
+        <div class="popup-chrome">
+          <div class="popup-toolbar">
+            <span>Paperclip extension</span>
+            <span class="simulated-chip">Simulated</span>
+          </div>
+          <div class="popup-root" id="popupRoot"></div>
+        </div>
+      </aside>
+    </div>
+
+    <div id="modalRoot"></div>
+    <div id="liveStatus" class="sr-only" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
