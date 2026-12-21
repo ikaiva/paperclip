@@ -111,7 +111,7 @@
           // Honest stub: no request was made, nothing was stored.
           setFormState(
             'stub',
-            "The waitlist isn't connected yet — your address was not sent or saved. Please check back soon."
+            "The waitlist isn't connected yet, your address was not sent or saved. Please check back soon."
           );
         }
       });

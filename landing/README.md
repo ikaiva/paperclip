@@ -31,7 +31,7 @@
 ## Waitlist — current behaviour (stub)
 
 - Empty / invalid email → inline error (`aria-invalid` + `aria-live` status).
-- Valid email → honest message: **"The waitlist isn't connected yet — your address was not sent or saved."** Never a fake success (harness I9/I10).
+- Valid email → honest message: **"The waitlist isn't connected yet, your address was not sent or saved."** Never a fake success (harness I9/I10).
 - No `fetch`, no storage, no cookies, no analytics, no external requests anywhere in this folder (harness F1–F3).
 - `app.js` contains the reserved `loading`/`success` state names and an `INTEGRATION POINT` (`submitWaitlist()`): wire the real endpoint there; never resolve success without a real stored registration.
 

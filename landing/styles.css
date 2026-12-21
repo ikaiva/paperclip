@@ -831,7 +831,7 @@ section[id], [id="waitlist"] { scroll-margin-top: calc(var(--header-h) + 16px); 
   .hero-grid { padding: var(--s-6) 0; gap: var(--s-4); }
   .problem-item { padding: var(--s-3) 0; }
   .stage { margin-top: var(--s-6); padding-top: var(--s-4); }
-  .pull-quote { margin-top: var(--s-4); padding-top: var(--s-2); }
+  .pull-quote {padding-top: var(--s-2); }
   .faq-list { margin-top: var(--s-3); }
 
   /* --- type: mobile-appropriate scale, headline stays dominant ------- */

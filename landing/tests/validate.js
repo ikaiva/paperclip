@@ -42,8 +42,8 @@ const results = [];
 function check(name, ok) { results.push({ name, ok: !!ok }); }
 
 /* ============================================================ A. SEO/head */
-check('A1 title exactly "Paperclip — Hiring-Decision Intelligence"',
-  /<title>Paperclip — Hiring-Decision Intelligence<\/title>/.test(html));
+check('A1 title exactly "Paperclip, Hiring-Decision Intelligence"',
+  /<title>Paperclip, Hiring-Decision Intelligence<\/title>/.test(html));
 check('A2 meta description exactly per brief §15',
   html.includes('Evaluate candidates against role requirements, understand the evidence behind every assessment and make more informed hiring decisions with Paperclip.'));
 check('A3 Open Graph metadata present',
@@ -222,7 +222,7 @@ check('E2 the only percentage on the page is the structural 100% pin-rate guaran
 
 check('E3 certainty strip present with honest framing (not performance stats)',
   html.includes('CERTAINTY BY DESIGN') &&
-  html.includes('Structural guarantees of how Paperclip evaluates — not performance statistics.'));
+  html.includes('Structural guarantees of how Paperclip evaluates, not performance statistics.'));
 check('E4 certainty numbers: 100% pinned / 0 fabricated / 5 verdicts / 0 auto-rejections',
   ['100%', 'of results pinned to the configuration version',
    'scores, verdicts or evidence fabricated',
@@ -370,7 +370,7 @@ check('M4 key mobile strings present (condensed but meaning-preserving)',
     'after the time is spent',
     'not keyword similarity',
     'same published, versioned configuration',
-    'planned — not yet available',
+    'planned, not yet available',
     'exactly what the team needs',
     'never treated as proof of a missing capability',
     'a more informed version of the process you already run',
