@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Naukri Resdex - Candidate Profile Preview: Aditya Verma</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      background-color: #f1f5f9;
+      color: #1e293b;
+      padding: 24px;
+    }
+    .main-layout {
+      display: flex;
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+      align-items: flex-start;
+    }
+    .profile-container {
+      flex: 1;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+    }
+    .right-sidebar {
+      width: 320px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .sidebar-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .sidebar-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #0f172a;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 6px;
+    }
+    .similar-candidate-item {
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .similar-candidate-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .sim-cand-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .sim-cand-role {
+      font-size: 12px;
+      color: #64748b;
+      margin: 2px 0 6px 0;
+    }
+    .sim-cand-meta {
+      font-size: 11.5px;
+      color: #475569;
+      display: flex;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="test-banner">
+    <strong>🧪 Test Full Profile Simulation:</strong> This page simulates an opened candidate profile/resume on Naukri with a <strong>Right-Hand Sidebar of Similar Candidates</strong>. Deep analyze verifies that it audits ONLY the main candidate (Aditya Verma) and completely ignores other candidates on the right!
+  </div>
+
+  <div class="main-layout">
+    <!-- Main Candidate Profile (Primary Target) -->
+    <div class="profile-container" data-page-type="candidate-profile" id="candidate-details">
+      <div class="profile-header">
+        <h1 class="name">Aditya Verma</h1>
+        <div class="designation">Senior .NET Core Backend Engineer</div>
+        <div class="meta-row">
+          <span class="meta-tag exp">💼 5.5 Years Total Exp</span>
+          <span class="meta-tag salary">₹ 22.0 Lacs PA</span>
+          <span class="meta-tag loc">📍 Bengaluru (Karnataka)</span>
+          <span class="meta-tag notice-period">⏱️ Notice Period: 15 Days</span>
+        </div>
+      </div>
+
+      <div class="profile-body">
+        <!-- Resume Headline -->
+        <div>
+          <div class="section-title">Resume Summary</div>
+          <p class="description resume-headline">
+            Senior Backend Engineer with 5+ years of production experience architecting scalable distributed systems, high-concurrency microservices, and REST APIs using C#, .NET 8 / .NET Core, PostgreSQL, and Docker. Proven track record in banking payments and order processing.
+          </p>
+        </div>
+
+        <!-- Skills Bank -->
+        <div>
+          <div class="section-title">Key Skills</div>
+          <div class="skills-wrap tags">
+            <span class="chip">C#</span>
+            <span class="chip">.NET Core</span>
+            <span class="chip">ASP.NET Core Web API</span>
+            <span class="chip">Microservices</span>
+            <span class="chip">PostgreSQL</span>
+            <span class="chip">Entity Framework Core</span>
+            <span class="chip">Docker</span>
+            <span class="chip">Kafka</span>
+            <span class="chip">Python</span>
+          </div>
+        </div>
+
+        <!-- Detailed Work Experience -->
+        <div>
+          <div class="section-title">Employment & Project History</div>
+
+          <!-- Experience 1 -->
+          <div class="experience-sec">
+            <div class="role-title">Technical Lead - Core Platform</div>
+            <div class="company">FinTech Solutions India Pvt Ltd</div>
+            <div class="duration">Mar 2022 – Present (2 yrs 8 mos)</div>
+            <div class="description">
+              <ul>
+                <li>Architected and deployed 8 core transaction microservices using <strong>C# and ASP.NET Core</strong> processing over 250,000 transactions daily.</li>
+                <li>Implemented high-speed data persistence layers using <strong>Entity Framework Core</strong> and <strong>PostgreSQL</strong> with read-replicas, cutting query latency by 45%.</li>
+                <li>Containerized all service workloads with <strong>Docker</strong> and established CI/CD automated deployment pipelines.</li>
+                <li>Conducted code reviews, mentored junior engineers on asynchronous C# best practices and clean architecture.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Experience 2 -->
+          <div class="experience-sec">
+            <div class="role-title">Senior Software Engineer</div>
+            <div class="company">CloudWave Technologies</div>
+            <div class="duration">Aug 2019 – Feb 2022 (2 yrs 7 mos)</div>
+            <div class="description">
+              <ul>
+                <li>Developed RESTful API endpoints in <strong>C# and .NET Core</strong> for a global retail logistics web application.</li>
+                <li>Engineered SQL Server stored procedures and LINQ queries to handle complex inventory analytics.</li>
+                <li>Integrated Redis cache to reduce database load on peak flash-sale days.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right-Hand Sidebar with Similar Candidates (MUST BE IGNORED) -->
+    <aside class="right-sidebar right-panel sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-title">👥 Similar Candidates on Naukri</div>
+
+        <!-- Other Candidate 1 -->
+        <div class="similar-candidate-item other-candidate">
+          <div class="sim-cand-name">Rohan Mehta (DO NOT AUDIT)</div>
+          <div class="sim-cand-role">Senior Java & Spring Boot Developer</div>
+          <div class="sim-cand-meta">
+            <span>💼 7.0 Yrs</span>
+            <span>📍 Pune</span>
+            <span class="notice-period">⏱️ 90 Days Notice</span>
+          </div>
+          <div class="skills-wrap tags" style="margin-top: 6px;">
+            <span class="chip" style="background: #fef2f2; color: #991b1b;">Java</span>
+            <span class="chip" style="background: #fef2f2; color: #991b1b;">Spring Boot</span>
+          </div>
+        </div>
+
+        <!-- Other Candidate 2 -->
+        <div class="similar-candidate-item other-candidate">
+          <div class="sim-cand-name">Priya Nair (DO NOT AUDIT)</div>
+          <div class="sim-cand-role">Cloud DevOps & Kubernetes Engineer</div>
+          <div class="sim-cand-meta">
+            <span>💼 4.2 Yrs</span>
+            <span>📍 Hyderabad</span>
+            <span class="notice-period">⏱️ 60 Days Notice</span>
+          </div>
+          <div class="skills-wrap tags" style="margin-top: 6px;">
+            <span class="chip" style="background: #fef2f2; color: #991b1b;">Terraform</span>
+            <span class="chip" style="background: #fef2f2; color: #991b1b;">AWS</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>
