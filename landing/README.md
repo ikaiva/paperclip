@@ -12,7 +12,7 @@
 | `styles.css` | Design foundation: tokens in `:root` only (brief §7), IBM Plex Sans + Mono, responsive breakpoints 1024/860/640, reduced-motion, focus states |
 | `app.js` | Interactions: mobile menu (aria-expanded + Escape), FAQ accordion, waitlist validation + honest stub, subtle IntersectionObserver reveal (progressive — content visible without JS) |
 | `assets/` | Brand artwork (logomark, wordmark) + IBM Plex Sans/Mono woff2 + license, copied unmodified from `web/assets` |
-| `tests/validate.js` | 91-check acceptance harness mapping to brief §18 + mobile-variant coverage (section M) |
+| `tests/validate.js` | 96-check acceptance harness mapping to brief §18 + mobile-variant coverage (section M) + OG/social metadata (A6 block) |
 
 ## Section-by-section notes
 
@@ -51,7 +51,7 @@ node landing/tests/validate.js                   # → Checks: 81, passed: 81, f
 
 ## Known gaps (documented, not faked)
 
-- **`og:image` and `canonical`** — omitted on purpose: both require an absolute production URL and the domain is not yet confirmed (brief §15: do not invent the domain). Add when the domain exists.
+- **`og:image` and `canonical`** — implemented against the confirmed production domain (`https://paperclipbyikaiva.vercel.app`, owner-provided). `og-image.png` is a dedicated 1200×630 composition (source: `og-source.html`, rendered with headless Chrome from the real fonts/tokens/hero mock); full OG + `summary_large_image` Twitter tags and canonical live in the static `<head>`. If the image changes, bump its filename to bust social-cache previews (brief §7).
 - **Product screenshots** — no real interface screenshots exist yet; visuals are carefully designed HTML/CSS representations of documented product behaviour, labelled *sample data* (brief §9 permits this when the actual UI is unavailable).
 - **Waitlist backend** — pending owner decision on where signups are stored (retention/minimisation: email + timestamp only).
 - **Visual/pixel QA** — layout at 1440/1280/768/375 widths is verified by rule inspection and structure checks, not automated browser screenshots (no headless browser in this environment). Manual eyeball recommended before launch.

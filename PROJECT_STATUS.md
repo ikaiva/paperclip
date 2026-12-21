@@ -16,7 +16,7 @@
 | Extension simulator | `extension-design/prototype/` | Complete, isolated | **84/84 checks** (`prototype/tests/validate.js`); record in `05_SIMULATOR_VALIDATION.md` |
 | Extension implementation handoff | `extension-design/06_IMPLEMENTATION_HANDOFF.md` | Complete, planning-only | Build sequence E1–E7 mapped to gates G0–G5 and backlog T4.x; implementation status recorded in §1a |
 | **Extension UI + working model (implemented)** | `Naukri_Automation/naukri-extension/` | **Complete, mock-backed** | **146/146** popup+seam (`tests/validate.js`) + **88/88** content (`tests/validate-content.js`) = **234 checks**; module record in its `README.md` |
-| **Launch landing page V2 (waitlist stub)** | `landing/` | **Complete, static; waitlist backend pending** | **91/91 checks** (`landing/tests/validate.js`) against the master brief's acceptance criteria incl. mobile-variant coverage; served and smoke-tested over HTTP; module record in its `README.md` |
+| **Launch landing page V2 (waitlist stub)** | `landing/` | **Complete, static; waitlist backend pending** | **96/96 checks** (`landing/tests/validate.js`) against the master brief's acceptance criteria incl. mobile-variant coverage + OG/social metadata; served and smoke-tested over HTTP; module record in its `README.md` |
 
 ## 2. Validation results (executed)
 
@@ -27,7 +27,7 @@
 | Extension content script | `node Naukri_Automation/naukri-extension/tests/validate-content.js` | `Checks: 88, passed: 88, failed: 0` |
 | Extension simulator | `node extension-design/prototype/tests/validate.js` | `Checks: 84, passed: 84, failed: 0` |
 | Website design prototype | `node validate.js` in the prototype test harness | `Checks: 75, passed: 75, failed: 0` |
-| Landing page V2 + waitlist stub | `node landing/tests/validate.js` | `Checks: 91, passed: 91, failed: 0` |
+| Landing page V2 + waitlist stub | `node landing/tests/validate.js` | `Checks: 96, passed: 96, failed: 0` |
 | Syntax | `node --check` on all extension/web/landing/harness JS + strict JSON parse of `manifest.json` | Passed |
 | HTTP smoke | `GET /`, `/app.js`, `/styles.css`, `/popup.html`, `/api.js`, `/content.js`, landing assets | `200` for all checked paths |
 
@@ -87,4 +87,4 @@ D1–D10 in `implementation-plan/DECISION_SIGNOFF.md` and `architecture/OPEN_DEC
 2. Backend foundation (G1), role authority (G2), evaluation core (G3) per `BUILD_BACKLOG.md` — website and extension both wait on these for real data.
 3. Swap `web/api.js` for a real `/api/v1` client using `web/API_SEAM.md`; port the 98 website checks to fixtures.
 4. Swap the extension seam (`Naukri_Automation/naukri-extension/api.js` `MODE`) for the live `/api/v1` client after G1–G3; re-run the 234 extension checks; then security review of host permissions (`[Proposal]`) and the owner decisions D2/D5/D6/D8.
-5. Connect the landing-page waitlist (`landing/app.js` `submitWaitlist()` integration point) to a real endpoint when the owner defines storage/retention for signups; re-run the 81 landing checks. Add `og:image` + `canonical` when the production domain is confirmed (currently omitted deliberately).
+5. Connect the landing-page waitlist (`landing/app.js` `submitWaitlist()` integration point) to a real endpoint when the owner defines storage/retention for signups; re-run the landing checks. `og:image` + `canonical` added 2026-12-22 against the confirmed production domain `https://paperclipbyikaiva.vercel.app`.

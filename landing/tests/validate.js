@@ -52,9 +52,45 @@ check('A3 Open Graph metadata present',
 check('A4 Twitter card present', html.includes('name="twitter:card"'));
 check('A5 favicon present + file exists',
   html.includes('rel="icon"') && fs.existsSync(path.join(root, 'assets/logomark-current.svg')));
-check('A6 canonical/og:image omitted until domain confirmed (no invented domain)',
-  !html.includes('rel="canonical"') && !html.includes('property="og:image"') &&
-  rawHtml.replace(/\s+/g, ' ').includes('domain is not yet confirmed'));
+check('A6 canonical present and equals the confirmed production homepage',
+  (html.match(/rel="canonical" href="([^"]+)"/g) || []).length === 1 &&
+  html.includes('<link rel="canonical" href="https://paperclipbyikaiva.vercel.app/" />'));
+check('A6b og:image + full OG image block present, absolute, single occurrence',
+  (() => {
+    const domImg = html.match(/property="og:image" content="([^"]+)"/g) || [];
+    return domImg.length === 1 &&
+      domImg[0].includes('https://paperclipbyikaiva.vercel.app/assets/og-image.png') &&
+      ['og:image:width" content="1200', 'og:image:height" content="630',
+       'og:image:type" content="image/png', 'og:image:alt'].every((p) => html.includes(p)) &&
+      (html.match(/property="og:url"/g) || []).length === 1 &&
+      html.includes('property="og:url" content="https://paperclipbyikaiva.vercel.app/"');
+  })());
+check('A6c og:image asset exists on disk with exact 1200x630 PNG dimensions',
+  (() => {
+    const f = path.join(root, 'assets/og-image.png');
+    if (!fs.existsSync(f)) return false;
+    const b = fs.readFileSync(f);
+    // PNG signature + IHDR width/height at fixed offsets
+    return b.length > 24 && b.slice(0, 8).equals(Buffer.from([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A])) &&
+      b.readUInt32BE(16) === 1200 && b.readUInt32BE(20) === 630;
+  })());
+check('A6d twitter card is summary_large_image with image matching og:image',
+  html.includes('name="twitter:card" content="summary_large_image"') &&
+  html.includes('name="twitter:image" content="https://paperclipbyikaiva.vercel.app/assets/og-image.png"'));
+check('A6e no duplicate Open Graph / Twitter tags',
+  (() => {
+    const props = ['og:type', 'og:site_name', 'og:title', 'og:description', 'og:url',
+      'og:image', 'og:image:width', 'og:image:height', 'og:image:type', 'og:image:alt'];
+    const names = ['twitter:card', 'twitter:title', 'twitter:description', 'twitter:image'];
+    return props.every((p) => (html.match(new RegExp(`property="${p}"`, 'g')) || []).length === 1) &&
+      names.every((n) => (html.match(new RegExp(`name="${n}"`, 'g')) || []).length === 1);
+  })());
+check('A6f every absolute URL points at the confirmed production domain only',
+  (() => {
+    const urls = (html.match(/https?:\/\/[^"\s]+/g) || []);
+    return urls.length > 0 && urls.every((u) =>
+      u.startsWith('https://paperclipbyikaiva.vercel.app/'));
+  })());
 check('A7 lang attribute set', /<html lang="en">/.test(html));
 check('A8 viewport present', html.includes('name="viewport"'));
 
@@ -254,8 +290,11 @@ check('E12 human story caption states tiles are not statistics',
   html.includes('every tile is an application, not a statistic'));
 
 /* ========================================= F. assets & engineering hygiene */
-check('F1 no external origins in html/css/js (no CDNs, trackers, APIs)',
-  !/https?:\/\//i.test(html + css + js));
+check('F1 no external origins in html/css/js (no CDNs, trackers, APIs); only the confirmed production domain is allowed',
+  (() => {
+    const urls = (html + css + js).match(/https?:\/\/[^\s"')]+/gi) || [];
+    return urls.every((u) => u.startsWith('https://paperclipbyikaiva.vercel.app/'));
+  })());
 check('F2 no fetch/XHR/storage/cookies in controller (stub makes no requests)',
   !/\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage|document\.cookie/.test(js));
 check('F3 no fabricated API endpoint',

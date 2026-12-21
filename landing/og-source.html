@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Paperclip OG image source</title>
+  <!-- SOURCE FILE for assets/og-image.png (1200x630). Not linked from the
+       site; rendered once with headless Chrome:
+       chrome --headless --window-size=1200,630 --screenshot=assets/og-image.png og-source.html
+       Rebuild + bump the filename if the composition changes (cache-busting). -->
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Fixed 1200x630 social canvas. Overrides the site's responsive/zoom
+       rules so the render is identical at any viewport. */
+    html { zoom: 1 !important; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      background:
+        radial-gradient(700px 380px at 86% -10%, var(--c-eucalyptus-pale), transparent 70%),
+        var(--c-paper);
+      font-family: var(--font);
+    }
+    .og {
+      box-sizing: border-box;
+      width: 1200px;
+      height: 630px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+      gap: 44px;
+      align-items: center;
+      padding: 52px 56px;
+    }
+    /* --- left: branding + headline + supporting message --- */
+    .og-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 30px; }
+    .og-brand .mark { width: 34px; height: 34px; }
+    .og-brand .word { height: 26px; width: auto; }
+    .og .eyebrow { margin-bottom: 14px; }
+    .og h1 {
+      font-size: 58px;
+      line-height: 1.06;
+      max-width: 15ch;
+      margin: 0 0 22px;
+      letter-spacing: -0.015em;
+    }
+    .og .lede { font-size: 20px; line-height: 1.55; max-width: 30ch; margin: 0; }
+    .og .og-micro {
+      margin-top: 22px;
+      font-family: var(--mono);
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      color: var(--c-sage);
+    }
+    /* --- right: the existing hero product proof, scaled to fit --- */
+    .og-visual { transform: scale(0.94); transform-origin: center right; }
+    .og-visual .mock { font-size: 13.5px; }
+    .og-visual .mock-caption { text-align: right; }
+  </style>
+</head>
+<body>
+  <div class="og">
+    <div class="og-copy">
+      <div class="og-brand">
+        <img class="mark" src="assets/logomark-current.svg" alt="" />
+        <img class="word" src="assets/wordmark-dark.svg" alt="paperclip" />
+      </div>
+      <p class="eyebrow">HIRING-DECISION INTELLIGENCE</p>
+      <h1>Find the candidates worth your next interview.</h1>
+      <p class="lede">
+        Paperclip evaluates candidate evidence against your role requirements,
+        explains why candidates fit, and surfaces claims worth examining.
+      </p>
+      <p class="og-micro">Built around evidence. Final decisions stay yours.</p>
+    </div>
+
+    <div class="og-visual">
+      <!-- Same product proof as the site hero (sample data, illustrative) -->
+      <figure class="mock">
+        <figcaption class="mock-head">
+          <span class="mock-dots" aria-hidden="true"></span>
+          <span class="mono">paperclip, evaluation</span>
+          <span class="mock-tag mono">SAMPLE DATA</span>
+        </figcaption>
+        <div class="mock-body">
+          <div class="mock-role">
+            <div>
+              <span class="mock-label mono">ACTIVE ROLE</span>
+              <strong>Senior Backend Engineer</strong>
+            </div>
+            <span class="mock-pin mono">Configuration v3 · Published</span>
+          </div>
+
+          <ul class="eval-list">
+            <li class="eval-row">
+              <span class="cand-id mono">#204</span>
+              <span class="v-chip v-strong">✓ Strong Match</span>
+              <span class="cov" aria-hidden="true"><span class="cov-fill" style="width:100%"></span></span>
+              <span class="cov-num mono">6/6</span>
+              <span class="eval-note">All mandatory requirements supported</span>
+            </li>
+            <li class="eval-row eval-row--hl">
+              <span class="cand-id mono">#212</span>
+              <span class="v-chip v-match">✓ Match</span>
+              <span class="cov" aria-hidden="true"><span class="cov-fill" style="width:83%"></span></span>
+              <span class="cov-num mono">5/6</span>
+              <span class="eval-note">Understated resume, the evidence supports the role</span>
+            </li>
+            <li class="eval-row">
+              <span class="cand-id mono">#217</span>
+              <span class="v-chip v-partial">~ Partial Match</span>
+              <span class="cov" aria-hidden="true"><span class="cov-fill" style="width:50%"></span></span>
+              <span class="cov-num mono">3/6</span>
+              <span class="eval-note">System-design evidence is thin</span>
+            </li>
+            <li class="eval-row">
+              <span class="cand-id mono">#219</span>
+              <span class="v-chip v-insuff">? Insufficient Evidence</span>
+              <span class="cov" aria-hidden="true"><span class="cov-fill cov-fill--none" style="width:14%"></span></span>
+              <span class="cov-num mono">—</span>
+              <span class="eval-note">Missing evidence: employment dates not provided</span>
+            </li>
+            <li class="eval-row">
+              <span class="cand-id mono">#224</span>
+              <span class="v-chip v-notrec">✗ Not Recommended</span>
+              <span class="cov" aria-hidden="true"><span class="cov-fill cov-fill--none" style="width:8%"></span></span>
+              <span class="cov-num mono">0/6</span>
+              <span class="eval-note eval-note--knockout">Mandatory knockout unmet: 8 years Java</span>
+            </li>
+          </ul>
+
+          <p class="mock-foot mono">
+            Pinned to Configuration v3 · Missing evidence is not a confirmed absence
+          </p>
+        </div>
+      </figure>
+      <p class="mock-caption mono">Illustrative interface · sample data, not an actual hiring outcome</p>
+    </div>
+  </div>
+</body>
+</html>
