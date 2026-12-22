@@ -27,8 +27,8 @@ button { cursor:pointer; }
 .app { min-height:100vh; display:flex; flex-direction:column; }
 .topbar { height:60px; background:var(--c-white); border-bottom:1px solid var(--c-silver); display:flex; align-items:center; justify-content:space-between; padding:0 20px; gap:16px; position:sticky; top:0; z-index:10; }
 .brand { display:flex; align-items:center; gap:10px; min-width:220px; }
-.brand img.mark { height:24px; width:auto; }
-.brand img.word { height:16px; width:auto; }
+.brand img.mark { height:18px; width:auto; }
+.brand img.word { height:12px; width:auto; }
 .topbar-center { display:flex; align-items:center; gap:10px; flex:1; }
 .role-switcher { display:flex; align-items:center; gap:8px; padding:7px 10px; border:1px solid var(--c-silver); background:var(--c-white); border-radius:var(--radius); min-width:280px; }
 .role-switcher:hover { background:var(--c-grey-soft); }

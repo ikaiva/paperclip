@@ -221,8 +221,8 @@ h1, h2, .eyebrow, .stage-num, .feature-num {
   display: flex; align-items: center; gap: var(--s-3);
   min-height: var(--header-h);
 }
-.brand { display: flex; align-items: center; gap: 10px; margin-right: auto; }
-.brand img.word { height: 22px; width: auto; }
+.brand { display: flex; align-items: center; gap: 10px; margin-right: auto; min-height: 22px; }
+.brand img.word { height: 16px; width: auto; }
 
 .nav-links { display: flex; gap: var(--s-3); }
 .nav-links a, .footer-nav a {
@@ -833,7 +833,7 @@ h1, h2, .eyebrow, .stage-num, .feature-num {
 }
 /* Artwork file stays unmodified; the filter renders the dark wordmark in
    white for the dark footer (SVG in <img> cannot inherit currentColor). */
-.footer-brand .word { height: 22px; width: auto; filter: brightness(0) invert(1); }
+.footer-brand .word { height: 16px; width: auto; filter: brightness(0) invert(1); }
 .footer-desc { margin: 10px 0 4px; font-size: 14px; color: var(--c-silver); }
 .footer-tag { font-size: 12px; letter-spacing: 0.08em; color: var(--c-eucalyptus-muted); margin: 0; }
 .footer-nav { display: flex; flex-direction: column; gap: 6px; }

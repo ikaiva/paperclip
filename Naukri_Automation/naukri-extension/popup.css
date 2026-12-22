@@ -55,9 +55,9 @@ body::-webkit-scrollbar { display: none; width: 0; height: 0; }
 }
 
 .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.brand-mark-img { height: 22px; width: auto; display: block; }
+.brand-mark-img { height: 16px; width: auto; display: block; }
 .brand-text-wrap { min-width: 0; }
-.brand-wordmark { height: 15px; display: block; }
+.brand-wordmark { height: 11px; display: block; }
 .brand-sub {
   margin: 2px 0 0;
   font-size: 9.5px;
