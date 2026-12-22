@@ -57,6 +57,11 @@ button { cursor:pointer; }
 .auth-wrap { min-height:100vh; display:grid; place-items:center; padding:24px; background:var(--c-paper); }
 .auth-card { width:min(460px,100%); }
 .auth-card .brand { min-width:0; }
+.companion {
+  display:inline-block; flex:none; pointer-events:none; vertical-align:middle;
+  margin-right:6px; background:0 0 / 1100% 100% no-repeat url("assets/companion.svg");
+}
+.auth-card .companion { margin:-4px 0 -4px auto; }
 .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .nav-item:focus-visible, .role-switcher:focus-visible {
   outline:2px solid var(--c-info); outline-offset:2px; }
 .chip { display:inline-flex; align-items:center; gap:6px; padding:3px 8px; border-radius:999px; font-size:12px; font-weight:500; border:1px solid var(--c-silver); background:var(--c-grey-soft); color:var(--c-graphite); white-space:nowrap; }

@@ -1,6 +1,6 @@
 # Paperclip — Launch Landing Page (V2)
 
-**Status:** Implemented per the *Landing Page Implementation Master Brief V2* (product, UX, copy, conversion, engineering). Static HTML/CSS/JS — no framework, no build step, no dependencies. The waitlist is a **stub**: the form validates client-side and states honestly that nothing was sent or saved until a backend exists.
+**Status:** Implemented per the *Landing Page Implementation Master Brief V2* (product, UX, copy, conversion, engineering). Static HTML/CSS/JS with two Vercel functions. Deployment requires Supabase setup.
 
 **Copy authority:** Section copy in `index.html` is the approved V2 baseline (brief §6), verbatim. The harness (`tests/validate.js`, checks B1/B2) locks those strings against accidental edits.
 
@@ -9,9 +9,9 @@
 | File | Purpose |
 |---|---|
 | `index.html` | Full page in brief order: nav → hero → problem → product → how it works → differentiation → human story → trust (+ certainty strip) → workflow → final CTA/waitlist → FAQ → footer |
-| `styles.css` | Design foundation: tokens in `:root` only (brief §7), IBM Plex Sans + Mono, responsive breakpoints 1024/860/640, reduced-motion, focus states |
-| `app.js` | Interactions: mobile menu (aria-expanded + Escape), FAQ accordion, waitlist validation + honest stub, subtle IntersectionObserver reveal (progressive — content visible without JS) |
-| `assets/` | Owner-supplied `paperclip_singular_logo.svg` for header, footer and social preview. Favicon and IBM Plex Sans/Mono woff2 + license, copied unmodified from `web/assets` |
+| `styles.css` | Design foundation: tokens in `:root` only (brief §7), Geist Sans + Geist Pixel Square, responsive breakpoints 1024/860/640, reduced-motion, focus states |
+| `app.js` | Interactions: mobile menu (aria-expanded + Escape), FAQ accordion, waitlist signup, subtle IntersectionObserver reveal (progressive — content visible without JS) |
+| `assets/` | Owner-supplied `combined-dark.svg` for header, footer and social preview. `icon-light.svg` favicon and local Geist variable fonts with OFL licenses |
 | `tests/validate.js` | 96-check acceptance harness mapping to brief §18 + mobile-variant coverage (section M) + OG/social metadata (A6 block) |
 
 ## Section-by-section notes
@@ -28,12 +28,9 @@
 - **Workflow** — Naukri framed strictly as the *initial integration being developed*; no other platform is named (harness E7).
 - **Final CTA** — single dominant conversion point on ink band; every primary CTA on the page says **"Join the waitlist"** and anchors to `#waitlist` (harness D1–D4).
 
-## Waitlist — current behaviour (stub)
+## Waitlist
 
-- Empty / invalid email → inline error (`aria-invalid` + `aria-live` status).
-- Valid email → honest message: **"The waitlist isn't connected yet, your address was not sent or saved."** Never a fake success (harness I9/I10).
-- No `fetch`, no storage, no cookies, no analytics, no external requests anywhere in this folder (harness F1–F3).
-- `app.js` contains the reserved `loading`/`success` state names and an `INTEGRATION POINT` (`submitWaitlist()`): wire the real endpoint there; never resolve success without a real stored registration.
+See [setup and operations](../WAITLIST.md). Static preview alone cannot save signups.
 
 ## Mobile experience (≤767px)
 
@@ -46,14 +43,14 @@ python -m http.server 4180 --directory landing   # http://127.0.0.1:4180/
 
 # Regression (jsdom from the shared harness install)
 $env:NODE_PATH = "C:\Users\surendhar\AppData\Local\Temp\opencode\paperclip-prototype-test\node_modules"
-node landing/tests/validate.js                   # → Checks: 81, passed: 81, failed: 0
+node landing/tests/validate.js
 ```
 
 ## Known gaps (documented, not faked)
 
-- **`og:image` and `canonical`** — implemented against the confirmed production domain (`https://paperclipbyikaiva.vercel.app`, owner-provided). `og-image-v2.png` is a dedicated 1200×630 composition (source: `og-source.html`, rendered with headless Chrome from the real fonts/tokens/hero mock); full OG + `summary_large_image` Twitter tags and canonical live in the static `<head>`. If the image changes, bump its filename to bust social-cache previews (brief §7).
+- **`og:image` and `canonical`** — implemented against the confirmed production domain (`https://paperclipbyikaiva.vercel.app`, owner-provided). `og-image-v3.png` is a dedicated 1200×630 composition (source: `og-source.html`, rendered with headless Chrome from the real fonts/tokens/hero mock); full OG + `summary_large_image` Twitter tags and canonical live in the static `<head>`. If the image changes, bump its filename to bust social-cache previews (brief §7).
 - **Product screenshots** — no real interface screenshots exist yet; visuals are carefully designed HTML/CSS representations of documented product behaviour, labelled *sample data* (brief §9 permits this when the actual UI is unavailable).
-- **Waitlist backend** — pending owner decision on where signups are stored (retention/minimisation: email + timestamp only).
+- **Waitlist backend** — Supabase migration and Vercel functions implemented locally. Verify production configuration before launch.
 - **Visual/pixel QA** — layout at 1440/1280/768/375 widths is verified by rule inspection and structure checks, not automated browser screenshots (no headless browser in this environment). Manual eyeball recommended before launch.
 
 ## Boundaries observed

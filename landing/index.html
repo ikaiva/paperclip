@@ -9,7 +9,7 @@
 
   <!-- Open Graph / Twitter — absolute URLs use the confirmed production
        domain (https://paperclipbyikaiva.vercel.app). og:image is a dedicated
-       1200x630 asset (assets/og-image-v2.png, source: og-source.html); bump the
+       1200x630 asset (assets/og-image-v3.png, source: og-source.html); bump the
        filename if the image changes to bust social-cache previews. -->
   <link rel="canonical" href="https://paperclipbyikaiva.vercel.app/" />
   <meta property="og:type" content="website" />
@@ -17,7 +17,7 @@
   <meta property="og:title" content="Paperclip, Hiring-Decision Intelligence" />
   <meta property="og:description" content="Evaluate candidates against role requirements, understand the evidence behind every assessment and make more informed hiring decisions with Paperclip." />
   <meta property="og:url" content="https://paperclipbyikaiva.vercel.app/" />
-  <meta property="og:image" content="https://paperclipbyikaiva.vercel.app/assets/og-image-v2.png" />
+  <meta property="og:image" content="https://paperclipbyikaiva.vercel.app/assets/og-image-v3.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/png" />
@@ -25,10 +25,10 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Paperclip, Hiring-Decision Intelligence" />
   <meta name="twitter:description" content="Evaluate candidates against role requirements, understand the evidence behind every assessment and make more informed hiring decisions with Paperclip." />
-  <meta name="twitter:image" content="https://paperclipbyikaiva.vercel.app/assets/og-image-v2.png" />
+  <meta name="twitter:image" content="https://paperclipbyikaiva.vercel.app/assets/og-image-v3.png" />
   <meta name="twitter:image:alt" content="Paperclip, Hiring-Decision Intelligence: Find the candidates worth your next interview. Sample evaluation interface showing five verdict outcomes pinned to a published role configuration." />
 
-  <link rel="icon" type="image/svg+xml" href="assets/logomark-current.svg" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon-light.svg" />
   <link rel="stylesheet" href="styles.css" />
   <!-- Marks JS availability so reveal animations only hide content when JS
        can show it again (no-JS visitors see everything immediately). -->
@@ -41,7 +41,7 @@
   <header class="site-header" id="top">
     <div class="wrap header-inner">
       <a class="brand" href="#top" aria-label="Paperclip, home">
-        <img class="word" src="assets/paperclip_singular_logo.svg" alt="paperclip" />
+        <img class="word" src="assets/combined-dark.svg" alt="paperclip" />
       </a>
 
       <nav class="nav-links" aria-label="Primary">
@@ -98,6 +98,7 @@
 
         <!-- Product visual: candidate evaluation interface (illustrative) -->
         <div class="hero-visual" data-reveal>
+          <span class="companion" aria-hidden="true"></span>
           <figure class="mock" aria-labelledby="heroMockCaption">
             <figcaption class="mock-head" id="heroMockCaption">
               <span class="mock-dots" aria-hidden="true"></span>
@@ -231,6 +232,7 @@
 
         <!-- Visual: evidence checked against a defined role -->
         <div class="split-visual" data-reveal>
+          <span class="companion companion-perch companion--peek" aria-hidden="true"></span>
           <figure class="mock" aria-label="Sample product interface: evidence evaluated against a role">
             <figcaption class="mock-head">
               <span class="mock-dots" aria-hidden="true"></span>
@@ -288,6 +290,7 @@
             <p class="d-only">Every candidate is evaluated against the same published, versioned role configuration.</p>
           </div>
           <div class="stage-visual">
+            <span class="companion companion-perch companion--guide" aria-hidden="true"></span>
             <figure class="mock" aria-label="Sample product interface: role definition">
               <figcaption class="mock-head">
                 <span class="mock-dots" aria-hidden="true"></span>
@@ -336,6 +339,7 @@
             <p>A missing signal is not automatically a negative one.</p>
           </div>
           <div class="stage-visual">
+            <span class="companion companion-perch companion--turn" aria-hidden="true"></span>
             <figure class="mock" aria-label="Sample product interface: evidence breakdown for one candidate">
               <figcaption class="mock-head">
                 <span class="mock-dots" aria-hidden="true"></span>
@@ -385,6 +389,7 @@
             <p class="d-only">Recruiters receive more context before deciding whom to interview.</p>
           </div>
           <div class="stage-visual">
+            <span class="companion companion-perch companion--rest" aria-hidden="true"></span>
             <figure class="mock" aria-label="Sample product interface: claim examined against supporting evidence">
               <figcaption class="mock-head">
                 <span class="mock-dots" aria-hidden="true"></span>
@@ -474,6 +479,7 @@
 
           <!-- Interface fragment: traceability -->
           <div class="why-fragment" data-reveal>
+            <span class="companion companion-perch companion--glance" aria-hidden="true"></span>
             <figure class="mock" aria-label="Sample product interface: result traceability to a configuration version">
               <figcaption class="mock-head">
                 <span class="mock-dots" aria-hidden="true"></span>
@@ -530,15 +536,16 @@
 
         <!-- Conceptual visual: a large pool, one overlooked candidate -->
         <div class="pool" data-reveal role="img"
-             aria-label="Conceptual illustration: a large pool of similar-looking applications, with candidate number 212 highlighted as an overlooked application whose evidence deserves attention.">
-          <span class="pool-tile pool-tile--polished"></span><span class="pool-tile"></span><span class="pool-tile pool-tile--polished"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile pool-tile--polished"></span><span class="pool-tile"></span><span class="pool-tile"></span>
-          <span class="pool-tile"></span><span class="pool-tile pool-tile--polished"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile pool-tile--polished"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile"></span>
-          <span class="pool-tile pool-tile--polished"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile pool-tile--found"><b class="mono">#212</b></span><span class="pool-tile"></span><span class="pool-tile pool-tile--polished"></span>
-          <span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile pool-tile--polished"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile pool-tile--polished"></span><span class="pool-tile"></span>
-          <span class="pool-tile"></span><span class="pool-tile pool-tile--polished"></span><span class="pool-tile"></span><span class="pool-tile pool-tile--polished"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile pool-tile--polished"></span>
-          <span class="pool-tile pool-tile--polished"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile pool-tile--polished"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile"></span>
+             aria-label="A grid of 48 resumes highlights candidate number 212 as an overlooked application.">
+          <span class="companion companion-perch companion--browse" aria-hidden="true"></span>
+          <span class="pool-tile pool-tile--shaded"></span><span class="pool-tile"></span><span class="pool-tile pool-tile--shaded"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile pool-tile--shaded"></span><span class="pool-tile"></span><span class="pool-tile"></span>
+          <span class="pool-tile"></span><span class="pool-tile pool-tile--shaded"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile pool-tile--shaded"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile"></span>
+          <span class="pool-tile pool-tile--shaded"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile pool-tile--found"><b class="mono">#212</b></span><span class="pool-tile"></span><span class="pool-tile pool-tile--shaded"></span>
+          <span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile pool-tile--shaded"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile pool-tile--shaded"></span><span class="pool-tile"></span>
+          <span class="pool-tile"></span><span class="pool-tile pool-tile--shaded"></span><span class="pool-tile"></span><span class="pool-tile pool-tile--shaded"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile pool-tile--shaded"></span>
+          <span class="pool-tile pool-tile--shaded"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile pool-tile--shaded"></span><span class="pool-tile"></span><span class="pool-tile"></span><span class="pool-tile"></span>
         </div>
-        <p class="mock-caption mono pool-caption">Conceptual illustration, every tile is an application, not a statistic</p>
+        <p class="mock-caption mono pool-caption">Conceptual illustration, every tile is an application, not a statistic.</p>
 
         <p class="section-lede d-only" data-reveal>
           They aren't necessarily the loudest applicant. They may not have the most impressive presentation.
@@ -565,6 +572,7 @@
              Owner-requested addition (V2 brief §"certainty"). Every number is
              an invariant of MASTER_SPEC, not a performance statistic. -->
         <div class="certainty" data-reveal>
+          <span class="companion companion-perch companion--quiet" aria-hidden="true"></span>
           <div class="certainty-head">
             <p class="eyebrow">CERTAINTY BY DESIGN</p>
             <p class="certainty-note">
@@ -658,6 +666,7 @@
 
         <!-- Visual: evaluation in platform context + connected workspace -->
         <div class="split-visual" data-reveal>
+          <span class="companion companion-perch companion--parting" aria-hidden="true"></span>
           <figure class="mock" aria-label="Sample product interface: evaluation inside the candidate-review workflow, with Naukri as the initial integration">
             <figcaption class="mock-head">
               <span class="mock-dots" aria-hidden="true"></span>
@@ -709,13 +718,13 @@
           Be among the first to experience a more structured, evidence-led approach to candidate evaluation.</span>
         </p>
 
-        <form class="waitlist-form" id="waitlistForm" novalidate>
+        <form class="waitlist-form" id="waitlistForm" method="post" action="/api/waitlist" novalidate>
           <div class="field-row">
             <label class="sr-only" for="waitlistEmail">Work email address</label>
             <input
               type="email"
               id="waitlistEmail"
-              name="email"
+              maxlength="254"
               placeholder="Enter your work email address"
               autocomplete="email"
               required
@@ -725,8 +734,11 @@
               Join the waitlist
             </button>
           </div>
+          <input type="text" name="website" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="waitlist-consent"><input type="checkbox" id="waitlistConsent" required aria-describedby="waitlistStatus waitlistNote">Keep me updated about Paperclip's launch and product news.</label>
+          <noscript>Enable JavaScript to join the waitlist.</noscript>
           <p class="form-status" id="waitlistStatus" role="status" aria-live="polite"></p>
-          <p class="form-note" id="waitlistNote">One launch update. No spam.</p>
+          <p class="form-note" id="waitlistNote">Occasional emails from Ikaiva Studio. Reply to unsubscribe.</p>
         </form>
       </div>
     </section>
@@ -834,7 +846,7 @@
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div class="footer-brand">
-        <img class="word" src="assets/paperclip_singular_logo.svg" alt="paperclip" height="22" />
+        <img class="word" src="assets/combined-dark.svg" alt="paperclip" height="22" />
         <p class="footer-desc">Hiring-decision intelligence.</p>
         <p class="footer-tag mono">Ranked. Explained. Verified.</p>
       </div>

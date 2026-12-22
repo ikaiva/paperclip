@@ -288,8 +288,13 @@ const UNSUPPORTED = { hasResume: false, platform: 'unsupported', isProfilePage: 
     doc.getElementById('primaryReason').textContent ===
     'No active role is selected. Create or activate a role in the web app.');
   check('G5 never auto-selects a fallback role', T().view.roleCtx.role === null);
+  check('static companion only decorates the visible empty role',
+    !doc.getElementById('roleEmpty').classList.contains('hidden') &&
+    /\.role-empty::before\s*\{[^}]*companion\.svg#icon/.test(read('popup.css')) &&
+    fs.existsSync(path.join(root, 'companion.svg')));
 
   await scenario({ role: 'switched' });
+  check('companion hidden after role returns', doc.getElementById('roleEmpty').classList.contains('hidden'));
   check('G6 role-switched banner copy exact',
     bannerVisible() && bannerText() === 'Your active role changed elsewhere. Refresh shared context before evaluating.');
   check('G7 action Refresh shared context', bannerAction().textContent === 'Refresh shared context');

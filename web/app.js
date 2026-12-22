@@ -124,6 +124,15 @@
     </div>`;
   }
 
+  // Only fixed visual inputs can reach the decorative background.
+  function companion(state = 'idle', size = 24) {
+    const frame = ['idle', 'welcome', 'listening', 'pause', 'help', 'interruption', 'completion', 'mono', 'icon'].indexOf(state);
+    if (frame < 0) return '';
+    if (![16, 24, 32, 48].includes(size)) return '';
+    return `<span class="companion" aria-hidden="true" data-state="${state}"
+      style="width:${size}px;height:${size}px;background-position-x:${frame * 10}%"></span>`;
+  }
+
   function renderSignIn() {
     const state = window.__pcAuthState || 'unauthenticated';
     const message = state === 'expired'
@@ -138,6 +147,7 @@
           <div class="brand" style="margin-bottom:18px">
             <img class="mark" src="assets/logomark-current.svg" alt="Paperclip" />
             <img class="word" src="assets/wordmark-dark.svg" alt="Paperclip" />
+            ${companion(state === 'unavailable' ? 'interruption' : state === 'expired' ? 'pause' : 'welcome', 32)}
           </div>
           <h1 class="page-title">Sign in to Paperclip</h1>
           ${banner(kind, `Auth state: ${state}`, message)}
@@ -376,7 +386,7 @@
     return `
       <div class="page-header">
         <div>
-          <div class="small muted" style="margin-bottom:6px">Paperclip workspace</div>
+          <div class="small muted" style="margin-bottom:6px">${companion()}Paperclip workspace</div>
           <h1 class="page-title">No active role selected</h1>
           <p class="page-sub">Paperclip evaluates candidates against the active role. Create a role or set an existing role as active. The assignment is shared across the website and extension.</p>
         </div>

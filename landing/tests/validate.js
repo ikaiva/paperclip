@@ -53,7 +53,7 @@ check('A4 Twitter card present and requests the large-image format only',
   html.includes('name="twitter:card" content="summary_large_image"') &&
   !/name="twitter:card" content="summary"/.test(html));
 check('A5 favicon present + file exists',
-  html.includes('rel="icon"') && fs.existsSync(path.join(root, 'assets/logomark-current.svg')));
+  html.includes('rel="icon"') && fs.existsSync(path.join(root, 'assets/icon-light.svg')));
 check('A6 canonical present and equals the confirmed production homepage',
   (html.match(/rel="canonical" href="([^"]+)"/g) || []).length === 1 &&
   html.includes('<link rel="canonical" href="https://paperclipbyikaiva.vercel.app/" />'));
@@ -61,7 +61,7 @@ check('A6b og:image + full OG image block present, absolute, single occurrence',
   (() => {
     const domImg = html.match(/property="og:image" content="([^"]+)"/g) || [];
     return domImg.length === 1 &&
-      domImg[0].includes('https://paperclipbyikaiva.vercel.app/assets/og-image-v2.png') &&
+      domImg[0].includes('https://paperclipbyikaiva.vercel.app/assets/og-image-v3.png') &&
       ['og:image:width" content="1200', 'og:image:height" content="630',
        'og:image:type" content="image/png', 'og:image:alt'].every((p) => html.includes(p)) &&
       (html.match(/property="og:url"/g) || []).length === 1 &&
@@ -69,7 +69,7 @@ check('A6b og:image + full OG image block present, absolute, single occurrence',
   })());
 check('A6c og:image asset exists on disk with exact 1200x630 PNG dimensions',
   (() => {
-    const f = path.join(root, 'assets/og-image-v2.png');
+    const f = path.join(root, 'assets/og-image-v3.png');
     if (!fs.existsSync(f)) return false;
     const b = fs.readFileSync(f);
     // PNG signature + IHDR width/height at fixed offsets
@@ -78,10 +78,10 @@ check('A6c og:image asset exists on disk with exact 1200x630 PNG dimensions',
   })());
 check('A6d twitter card is summary_large_image with image matching og:image',
   html.includes('name="twitter:card" content="summary_large_image"') &&
-  html.includes('name="twitter:image" content="https://paperclipbyikaiva.vercel.app/assets/og-image-v2.png"') &&
+  html.includes('name="twitter:image" content="https://paperclipbyikaiva.vercel.app/assets/og-image-v3.png"') &&
   // large-card safety: the shared image must be the full 1200x630 landscape
   // asset, never an icon/favicon/thumbnail path
-  html.includes('property="og:image" content="https://paperclipbyikaiva.vercel.app/assets/og-image-v2.png"') &&
+  html.includes('property="og:image" content="https://paperclipbyikaiva.vercel.app/assets/og-image-v3.png"') &&
   !/\.(ico|svg)(?=")/.test((html.match(/property="og:image" content="[^"]+"/) || [''])[0]) &&
   !/name="twitter:card" content="summary"/.test(html));
 check('A6e no duplicate Open Graph / Twitter tags',
@@ -166,7 +166,7 @@ const COPY = [
   'Make your next hiring decision with more than a resume.',
   "Join the Paperclip waitlist to hear when we're ready.",
   'Enter your work email address',
-  'One launch update. No spam.',
+  'Occasional emails from Ikaiva Studio. Reply to unsubscribe.',
   // 12 footer
   'Hiring-decision intelligence.',
   'Ranked. Explained. Verified.',
@@ -219,8 +219,14 @@ check('C5 three numbered stages', (html.match(/stage-num mono">STAGE/g) || []).l
 check('C6 five differentiation features', (html.match(/feature-num mono">0/g) || []).length === 5);
 check('C7 five trust principles', (html.match(/trust-list/g) || []).length === 1 &&
   (rawHtml.match(/<li>\s*<h3>No |<li>\s*<h3>The recruiter/g) || []).length === 5);
-check('C8 human-story conceptual pool present (48 tiles incl. #212)',
-  (html.match(/pool-tile/g) || []).length >= 48 && html.includes('pool-tile--found'));
+check('C8 human story shows 48 A4 sheets with intact corners and #212 highlighted', (() => {
+  const pool = new JSDOM(html).window.document.querySelector('.pool');
+  return pool?.querySelectorAll('.pool-tile').length === 48 &&
+    pool.querySelectorAll('.pool-tile--shaded').length === 14 &&
+    pool.querySelector('.pool-tile--found:not(.pool-tile--shaded)')?.textContent === '#212' &&
+    /\.pool-tile\s*\{[^}]*aspect-ratio:\s*210\s*\/\s*297/.test(css) &&
+    !/\.pool-tile[^{}]*\{[^}]*clip-path:/.test(css);
+})());
 check('C9 exactly one waitlist form (single conversion point)',
   (html.match(/id="waitlistForm"/g) || []).length === 1);
 
@@ -302,10 +308,8 @@ check('F1 no external origins in html/css/js (no CDNs, trackers, APIs); only the
     const urls = (html + css + js).match(/https?:\/\/[^\s"')]+/gi) || [];
     return urls.every((u) => u.startsWith('https://paperclipbyikaiva.vercel.app/'));
   })());
-check('F2 no fetch/XHR/storage/cookies in controller (stub makes no requests)',
-  !/\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage|document\.cookie/.test(js));
-check('F3 no fabricated API endpoint',
-  !/\/api\/|endpoint\s*=|fetch\(/i.test(js));
+check('F2 no tracking or subscriber storage', !/sendBeacon|localStorage|sessionStorage|document\.cookie/.test(js));
+check('F3 same-origin signup only', js.includes("fetch('/api/waitlist'") && !js.includes('SUPABASE'));
 check('F4 no placeholder links (every #anchor resolves, no bare "#")',
   (() => {
     const ids = new Set((html.match(/id="[^"]+"/g) || []).map((s) => s.slice(4, -1)));
@@ -322,16 +326,23 @@ check('F5 all local assets referenced exist (fonts, svgs)',
       ...(html.match(/src="([^"]+)"/g) || []).map((s) => s.slice(5, -1)),
       ...(html.match(/href="(assets[^"]+)"/g) || []).map((s) => s.slice(6, -1))
     ];
-    return refs.length >= 8 && refs.every((r) => fs.existsSync(path.join(root, r)));
+    const required = [
+      'assets/combined-dark.svg', 'assets/icon-light.svg',
+      'assets/fonts/Geist-VariableFont_wght.ttf',
+      'assets/fonts/Geist-Italic-VariableFont_wght.ttf',
+      'assets/fonts/GeistPixel-Regular-VariableFont_ELSH.ttf'
+    ];
+    return required.every(r => refs.includes(r)) && refs.every(r => fs.existsSync(path.join(root, r)));
   })());
-check('F6 IBM Plex Mono licensed + bundled alongside Sans',
-  fs.existsSync(path.join(root, 'assets/fonts/IBMPlexMono-Regular.woff2')) &&
-  fs.existsSync(path.join(root, 'assets/fonts/LICENSE-IBM-Plex.txt')));
+check('F6 Geist Sans and Geist Pixel Square bundled with licenses',
+  ['Geist-VariableFont_wght.ttf', 'Geist-Italic-VariableFont_wght.ttf',
+   'GeistPixel-Regular-VariableFont_ELSH.ttf', 'OFL-Geist.txt', 'OFL-GeistPixel.txt']
+    .every(name => fs.existsSync(path.join(root, 'assets/fonts', name))) &&
+  rawCss.includes('font-variation-settings: "ELSH" 1') && !rawCss.includes('IBM Plex'));
 check('F7 supplied logo in header, footer and social preview',
-  (html.match(/src="assets\/paperclip_singular_logo\.svg"/g) || []).length === 2 &&
-  read('og-source.html').includes('src="assets/paperclip_singular_logo.svg"') &&
-  fs.existsSync(path.join(root, 'assets/paperclip_singular_logo.svg')) &&
-  fs.existsSync(path.join(root, 'assets/logomark-current.svg')));
+  (html.match(/src="assets\/combined-dark\.svg"/g) || []).length === 2 &&
+  read('og-source.html').includes('src="assets/combined-dark.svg"') &&
+  fs.existsSync(path.join(root, 'assets/icon-light.svg')));
 check('F8 no console-error sources (no inline event handlers with errors, scripts valid)',
   !/ on(click|load|error)=/.test(html));
 
@@ -381,6 +392,13 @@ check('H2 components reference tokens (no raw colours in rules)',
   /var\(--c-ink\)/.test(css) && /var\(--c-paper\)/.test(css));
 check('H3 reduced-motion support in CSS',
   css.includes('prefers-reduced-motion: reduce'));
+check('Companions stay decorative and outside product proof and controls',
+  doc.querySelectorAll('.companion').length === 9 &&
+  Array.from(doc.querySelectorAll('figure.mock, .pool, .certainty')).every(visual => {
+    const node = (visual.matches('figure') ? visual.parentElement : visual).querySelector(':scope > .companion');
+    return node && node.getAttribute('aria-hidden') === 'true' && node.tabIndex === -1 &&
+      !node.closest('button,a,figure,form');
+  }));
 check('H4 visible keyboard focus states',
   css.includes(':focus-visible'));
 check('H5 no horizontal overflow guard on body',
@@ -487,7 +505,7 @@ check('I2 footer year filled dynamically', /^\d{4}$/.test(txt('#year')));
     t.getAttribute('aria-expanded') === 'false' && m.hidden === true);
 }
 
-// Waitlist honesty (async: the stub resolves via Promise, so we await a tick)
+// Waitlist validation and confirmed responses
 (async function () {
   const tick = () => new Promise((r) => setTimeout(r, 0));
   const form = $('#waitlistForm'); const input = $('#waitlistEmail');
@@ -506,19 +524,30 @@ check('I2 footer year filled dynamically', /^\d{4}$/.test(txt('#year')));
   check('I8 invalid email → format error',
     status().includes('does not look like a valid email'));
 
-  fire('recruiter@company.com');
+  const consent = $('#waitlistConsent');
+  fire('person@example.com');
+  check('Consent starts unchecked and is mandatory', !consent.checked && consent.getAttribute('aria-invalid') === 'true');
+  let calls = 0;
+  let result = 'joined', code = 201;
+  p.window.fetch = async (url, options) => {
+    calls++;
+    if (code === 0) throw Error('Offline');
+    return {status:code,json:async()=>({result})};
+  };
+  p.window.AbortSignal.timeout = () => undefined;
+  consent.checked = true;
+  fire('person@example.com');
+  fire('person@example.com');
+  check('One request in flight', calls === 1 && $('#waitlistSubmit').disabled);
   await tick();
-  const msg = status();
-  check('I9 valid email → honest stub (nothing sent or saved)',
-    msg.includes("isn't connected yet") && msg.includes('not sent or saved'));
-  check('I10 stub never claims a successful signup',
-    !/you'?re on (the|our) list|successfully|welcome|added to|subscribed/i.test(msg));
-  check('I11 aria-invalid cleared after valid input',
-    input.getAttribute('aria-invalid') === null);
-  check('I12 submit button never left disabled by the stub',
-    $('#waitlistSubmit').disabled === false);
-  check('I13 no request was attempted (no errors raised during submit)',
-    p.errors.length === 0);
+  check('Signup confirmed and consent reset', status().includes("You're on the list") && !consent.checked);
+  for (const [http, value, message] of [[200,'duplicate','already registered'],[429,'limited','Too many'],[503,'joined','try again'],[0,'','try again']]) {
+    code=http; result=value; consent.checked=true;
+    fire('person@example.com');
+    await tick();
+    check('Signup response '+http, status().includes(message) && !$('#waitlistSubmit').disabled);
+  }
+  check('No browser errors on submit', p.errors.length === 0);
 
   // Reveal fallback (jsdom has no IntersectionObserver → everything visible)
   check('I14 content revealed when IntersectionObserver unavailable',
