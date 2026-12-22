@@ -392,13 +392,9 @@ check('H2 components reference tokens (no raw colours in rules)',
   /var\(--c-ink\)/.test(css) && /var\(--c-paper\)/.test(css));
 check('H3 reduced-motion support in CSS',
   css.includes('prefers-reduced-motion: reduce'));
-check('Companions stay decorative and outside product proof and controls',
-  doc.querySelectorAll('.companion').length === 9 &&
-  Array.from(doc.querySelectorAll('figure.mock, .pool, .certainty')).every(visual => {
-    const node = (visual.matches('figure') ? visual.parentElement : visual).querySelector(':scope > .companion');
-    return node && node.getAttribute('aria-hidden') === 'true' && node.tabIndex === -1 &&
-      !node.closest('button,a,figure,form');
-  }));
+check('Product illustrations remain without mascot markup or assets',
+  doc.querySelectorAll('figure.mock, .pool, .certainty').length === 9 &&
+  !/companion/i.test(html + css + js) && !fs.existsSync(path.join(root,'assets/companion.svg')));
 check('H4 visible keyboard focus states',
   css.includes(':focus-visible'));
 check('H5 no horizontal overflow guard on body',

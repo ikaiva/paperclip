@@ -122,27 +122,4 @@
     );
     Array.prototype.forEach.call(revealEls, function (el) { io.observe(el); });
   }
-
-  // One greeting. Leaving early always settles the companion for this visit.
-  var guest = document.querySelector('.hero-visual > .companion');
-  var motion = window.matchMedia && window.matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)');
-  if (guest && motion && motion.matches && motion.addEventListener && !document.hidden && 'IntersectionObserver' in window) {
-    function settle() {
-      greeting.disconnect();
-      guest.classList.remove('greeting');
-      motion.removeEventListener('change', settle);
-      document.removeEventListener('visibilitychange', settle);
-      guest.removeEventListener('animationend', settle);
-      guest.removeEventListener('animationcancel', settle);
-    }
-    var greeting = new IntersectionObserver(function (entries) {
-      if (!entries[entries.length - 1].isIntersecting || document.hidden || !motion.matches) return settle();
-      guest.classList.add('greeting');
-    });
-    guest.addEventListener('animationend', settle);
-    guest.addEventListener('animationcancel', settle);
-    motion.addEventListener('change', settle);
-    document.addEventListener('visibilitychange', settle);
-    greeting.observe(guest);
-  }
 })();

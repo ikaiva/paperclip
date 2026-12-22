@@ -18,20 +18,20 @@ I compared three pixel sketches at 16 and 192 pixels. These are design judgement
 | Hiring context | Quiet, off-centre gaze | Reads more like a toy | Animal metaphor suggests speed |
 | Range | Move the fold while keeping the face neutral | Gestures change the outline considerably | Shell dominates the gesture |
 
-The leading edge of the illustration provides a seat without moving the hero text or placing the character inside a candidate record. It leaves the proof, scores and controls clear. Each of the seven mock interfaces, the application pool and the certainty panel has one companion on its outside edge. The eight additional poses stay still, shrinking to 24px on mobile. No character appears inside an individual record or beside a decision control.
+The landing page does not use the companion.
 
 ## Artwork and use
 
 Draw in whole cells on a 16 × 16 grid. Keep the crest at rows 1–4, the one-cell opening, a compact body, two one-by-two eyes and a baseline at row 14. Leave at least one cell of clear space on each side. Feet may sit on an existing edge. Use 16px minimum, then 24, 32, 48 or larger multiples of 16 for editorial work. Use the simplified icon for dense interfaces. Avoid arbitrary stretching. Use light surfaces, a muted sage #737D76 body, paper #F3F1E9 eyes and a muted eucalyptus #A9B7AA fold. Monochrome eyes are transparent. Keep the existing surface tokens and typefaces.
 
-Each view can be used directly, e.g. `companion.svg#help`. The 176 × 16 master holds eleven cells with shared paths. Positions for a CSS background sized to 1100% by 100% run from 0% to 100% in 10% steps. The landing page clips a strip and translates it by whole cells. This keeps one image URL across the greeting. Only the popup uses the static icon fragment. No fonts, scripts or external resources are embedded.
+Each view can be used directly, e.g. `companion.svg#help`. The 176 × 16 master holds eleven cells with shared paths. Positions for a CSS background sized to 1100% by 100% run from 0% to 100% in 10% steps. Only the popup uses the static icon fragment. No fonts, scripts or external resources are embedded.
 
 | Cell | View | When to use |
 |---|---|---|
-| 0 | idle | Resting fold. Web setup header only when there is no assigned role. Also the landing fallback. |
-| 1 | welcome | Slightly raised fold. Once on hero entry and static on regular simulated sign-in. |
+| 0 | idle | Resting fold. Web setup header only when there is no assigned role. |
+| 1 | welcome | Slightly raised fold. Static on regular simulated sign-in. |
 | 2 | listening | Still, angled towards content. Reserved for an actual conversation. Never track a person. |
-| 3 | pause | Feet tucked. The certainty panel and expired session. |
+| 3 | pause | Feet tucked. Expired session. |
 | 4 | help | Extend the fold only for requested help. Reserved until a corresponding interaction exists. |
 | 5 | interruption | Neutral stance alongside the existing unavailable sign-in notice and recovery controls. |
 | 6 | completion | Lowered farewell fold. Reserved for neutral departure. Never tie this to a verdict, submission quality or the disconnected waitlist. |
@@ -44,9 +44,9 @@ Each view can be used directly, e.g. `companion.svg#help`. The 176 × 16 master 
 
 Use the existing HTML and CSS composition model. The web template helper `companion(state, size)` takes fixed state and size inputs. Unknown inputs, including hidden, yield empty markup. Each caller controls visibility. CSS backgrounds are decorative, unfocusable, pointer-transparent and outside the accessibility tree. An absent SVG leaves the same reserved dimensions. Never make its state the only source of information. No live announcements or accessible label are needed for this decorative use. Keep meaningful labels on existing product content. The popup uses an empty CSS pseudo-element on the existing role message. No manifest, worker or content script changes.
 
-On landing, the first visible desktop entry waits for the existing 480ms reveal, turns by four degrees while lifting the fold, then takes a single 2.5% breath and blinks. The two synchronized transform tracks last 2400ms in total. Idle then stays still indefinitely. Scrolling out, backgrounding, reducing motion or switching to the mobile layout ends the greeting and releases the observer and listeners. There is no replay on anchor navigation. Below 768px, with reduced motion, without observer support or without JavaScript, the CSS fallback stands still. The app and popup always use still poses. No timers, storage, data subscriptions, progress simulation, microphone access or per-frame JavaScript.
+The app and popup always use still poses. No timers, storage, data subscriptions, progress simulation, microphone access or per-frame JavaScript.
 
-All three applications ship separately. Edit only the master here, then run `node design/companion/sync.cjs` and `node design/companion/sync.cjs --check`. Copies are byte-equivalent apart from platform line endings. Existing run and build commands stay the same. Keep frame order aligned with the web helper and landing keyframes.
+Both applications ship separately. Edit only the master here, then run `node design/companion/sync.cjs` and `node design/companion/sync.cjs --check`. Copies are byte-equivalent apart from platform line endings. Existing run and build commands stay the same. Keep frame order aligned with the web helper.
 
 ## Future interview behavior and language
 

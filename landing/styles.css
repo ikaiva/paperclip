@@ -291,67 +291,6 @@ h1, h2, .eyebrow, .stage-num, .feature-num {
   letter-spacing: 0.02em;
 }
 
-/* Perch on the outside edge. The mock and its caption keep their full area. */
-.companion {
-  pointer-events: none;
-  overflow: hidden;
-}
-.companion::before {
-  content: "";
-  display: block;
-  width: 1100%;
-  height: 100%;
-  background: url("assets/companion.svg") no-repeat 0 0 / 100% 100%;
-}
-.hero-visual { position: relative; }
-.hero-visual > .companion {
-  position: absolute;
-  left: var(--s-3);
-  bottom: calc(100% - 6px);
-  width: 48px;
-  height: 48px;
-  transform-origin: 50% 87.5%;
-}
-/* The outside edge acts as a perch. Pose numbers follow the SVG strip. */
-.split-visual, .stage-visual, .pool, .certainty { position: relative; }
-.companion-perch {
-  --size: 40px;
-  position: absolute;
-  width: var(--size);
-  height: var(--size);
-  bottom: calc(100% - var(--size) / 8);
-  transform-origin: center bottom;
-}
-.companion-perch::before {
-  transform: translateX(calc(var(--pose, 0) * -100% / 11));
-}
-.companion--peek { right: 8%; --pose: 2; transform: scaleX(-1); clip-path: inset(0 0 36%); translate: 0 23%; }
-.companion--guide { left: 18%; --pose: 4; }
-.companion--turn { right: 4%; --pose: 2; transform: rotate(7deg); }
-.companion--rest { right: 24%; --pose: 3; transform: scaleX(-1); }
-.companion--glance { left: 6%; clip-path: inset(0 0 33%); translate: 0 20%; }
-.companion--browse { left: 32%; --pose: 5; transform: scaleX(-1) rotate(5deg); }
-.companion--quiet { right: 12%; --pose: 3; }
-.companion--parting { right: 5%; --pose: 6; transform: scaleX(-1); }
-@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-  .hero-visual > .companion.greeting {
-    animation: companion-entry 2400ms ease-in-out 480ms;
-  }
-  .hero-visual > .companion.greeting::before {
-    animation: companion-frames 2400ms steps(1) 480ms;
-  }
-}
-@keyframes companion-entry {
-  0%, 36%, 100% { transform: none; }
-  12%, 24% { transform: translateY(-1px) rotate(-4deg); }
-  65% { transform: scaleY(1.025); }
-}
-@keyframes companion-frames {
-  0%, 30%, 84%, 100% { transform: none; }
-  8% { transform: translateX(calc(-100% / 11)); } /* welcome */
-  80% { transform: translateX(calc(-900% / 11)); } /* blink */
-}
-
 /* ------------------------------------------- product-interface mock shell */
 .mock {
   background: var(--c-white);
@@ -622,7 +561,7 @@ h1, h2, .eyebrow, .stage-num, .feature-num {
 .feature-num { font-size: 13px; color: var(--c-eucalyptus-muted); font-weight: 500; padding-top: 4px; }
 .feature-list h3 { font-size: var(--fs-h4); margin-bottom: 4px; }
 .feature-list p { margin: 0; color: var(--c-sage); font-size: 15.5px; max-width: 58ch; }
-.why-fragment { position: sticky; top: calc(var(--header-h) + 36px); }
+.why-fragment { position: sticky; top: calc(var(--header-h) + 24px); }
 
 /* ---------------------------------------------------------- human story */
 .story { background: var(--c-paper); }
@@ -856,14 +795,12 @@ h1, h2, .eyebrow, .stage-num, .feature-num {
 
 /* ============================================================ responsive */
 @media (max-width: 1024px) {
-  .hero-visual > .companion { width: 32px; height: 32px; bottom: calc(100% - 4px); }
   .hero-grid { grid-template-columns: 1fr; gap: var(--s-5); padding-top: var(--s-8); }
   .hero-copy h1 { max-width: 18ch; }
   .split, .stage, .why-grid, .trust-body { grid-template-columns: 1fr; gap: var(--s-5); }
   .stage--reverse .stage-copy { order: 0; }
   .stage--reverse .stage-visual { order: 0; }
   .why-fragment { position: relative; }
-  .companion-perch { --size: 32px; }
   .certainty-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-close { grid-column: 1 / -1; }
@@ -904,8 +841,6 @@ h1, h2, .eyebrow, .stage-num, .feature-num {
 .m-only { display: none; }
 
 @media (max-width: 767px) {
-  .hero-visual > .companion { width: 24px; height: 24px; bottom: calc(100% - 3px); }
-  .companion-perch { --size: 24px; }
   /* --- copy swap: mobile sees the condensed variant ------------------ */
   .d-only { display: none !important; }
   .m-only { display: block; }
