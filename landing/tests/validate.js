@@ -61,7 +61,7 @@ check('A6b og:image + full OG image block present, absolute, single occurrence',
   (() => {
     const domImg = html.match(/property="og:image" content="([^"]+)"/g) || [];
     return domImg.length === 1 &&
-      domImg[0].includes('https://paperclipbyikaiva.vercel.app/assets/og-image.png') &&
+      domImg[0].includes('https://paperclipbyikaiva.vercel.app/assets/og-image-v2.png') &&
       ['og:image:width" content="1200', 'og:image:height" content="630',
        'og:image:type" content="image/png', 'og:image:alt'].every((p) => html.includes(p)) &&
       (html.match(/property="og:url"/g) || []).length === 1 &&
@@ -69,7 +69,7 @@ check('A6b og:image + full OG image block present, absolute, single occurrence',
   })());
 check('A6c og:image asset exists on disk with exact 1200x630 PNG dimensions',
   (() => {
-    const f = path.join(root, 'assets/og-image.png');
+    const f = path.join(root, 'assets/og-image-v2.png');
     if (!fs.existsSync(f)) return false;
     const b = fs.readFileSync(f);
     // PNG signature + IHDR width/height at fixed offsets
@@ -78,10 +78,10 @@ check('A6c og:image asset exists on disk with exact 1200x630 PNG dimensions',
   })());
 check('A6d twitter card is summary_large_image with image matching og:image',
   html.includes('name="twitter:card" content="summary_large_image"') &&
-  html.includes('name="twitter:image" content="https://paperclipbyikaiva.vercel.app/assets/og-image.png"') &&
+  html.includes('name="twitter:image" content="https://paperclipbyikaiva.vercel.app/assets/og-image-v2.png"') &&
   // large-card safety: the shared image must be the full 1200x630 landscape
   // asset, never an icon/favicon/thumbnail path
-  html.includes('property="og:image" content="https://paperclipbyikaiva.vercel.app/assets/og-image.png"') &&
+  html.includes('property="og:image" content="https://paperclipbyikaiva.vercel.app/assets/og-image-v2.png"') &&
   !/\.(ico|svg)(?=")/.test((html.match(/property="og:image" content="[^"]+"/) || [''])[0]) &&
   !/name="twitter:card" content="summary"/.test(html));
 check('A6e no duplicate Open Graph / Twitter tags',
@@ -327,8 +327,10 @@ check('F5 all local assets referenced exist (fonts, svgs)',
 check('F6 IBM Plex Mono licensed + bundled alongside Sans',
   fs.existsSync(path.join(root, 'assets/fonts/IBMPlexMono-Regular.woff2')) &&
   fs.existsSync(path.join(root, 'assets/fonts/LICENSE-IBM-Plex.txt')));
-check('F7 brand artwork unmodified copies (wordmark + logomark present)',
-  fs.existsSync(path.join(root, 'assets/wordmark-dark.svg')) &&
+check('F7 supplied logo in header, footer and social preview',
+  (html.match(/src="assets\/paperclip_singular_logo\.svg"/g) || []).length === 2 &&
+  read('og-source.html').includes('src="assets/paperclip_singular_logo.svg"') &&
+  fs.existsSync(path.join(root, 'assets/paperclip_singular_logo.svg')) &&
   fs.existsSync(path.join(root, 'assets/logomark-current.svg')));
 check('F8 no console-error sources (no inline event handlers with errors, scripts valid)',
   !/ on(click|load|error)=/.test(html));

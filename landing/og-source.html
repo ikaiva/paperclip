@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <title>Paperclip OG image source</title>
-  <!-- SOURCE FILE for assets/og-image.png (1200x630). Not linked from the
+  <!-- SOURCE FILE for assets/og-image-v2.png (1200x630). Not linked from the
        site; rendered once with headless Chrome:
-       chrome --headless --window-size=1200,630 --screenshot=assets/og-image.png og-source.html
+       chrome --headless --window-size=1200,630 --screenshot=assets/og-image-v2.png og-source.html
        Rebuild + bump the filename if the composition changes (cache-busting). -->
   <link rel="stylesheet" href="styles.css" />
   <style>
@@ -34,7 +34,6 @@
     }
     /* --- left: branding + headline + supporting message --- */
     .og-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 30px; }
-    .og-brand .mark { width: 34px; height: 34px; }
     .og-brand .word { height: 26px; width: auto; }
     .og .eyebrow { margin-bottom: 14px; }
     .og h1 {
@@ -62,8 +61,7 @@
   <div class="og">
     <div class="og-copy">
       <div class="og-brand">
-        <img class="mark" src="assets/logomark-current.svg" alt="" />
-        <img class="word" src="assets/wordmark-dark.svg" alt="paperclip" />
+        <img class="word" src="assets/paperclip_singular_logo.svg" alt="paperclip" />
       </div>
       <p class="eyebrow">HIRING-DECISION INTELLIGENCE</p>
       <h1>Find the candidates worth your next interview.</h1>
